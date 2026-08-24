@@ -4,7 +4,7 @@ import team2 from "../assets/images/Praveen Kumar A_Co-Founder & CFO_India & Abr
 import team3 from "../assets/images/Takeshi Ogura.jpg";
 import team4 from "../assets/images/Anil Basotra.jpg";
 import team5 from "../assets/images/Vidya Kammar_Customer Success Manager_India & Abroad_63025 78042_vidya.kammar@stemxindia.com.jpg";
-import team6 from "../assets/images/Hamna Febin A V, H R Manager.jpg";
+import team6 from "../assets/images/hamna.jfif";
 import team7 from "../assets/images/Lakshmikantha K V_Director Business & Strategy_India & Abroad_72599 81441 _ 7411 185 046_lakshmi.kantha@stemxindia.com.jpg";
 import team8 from "../assets/images/Madhu Channaiah Vishwakarma.jpg";
 import team9 from "../assets/images/Sankappa Dharwad Finance Manager_.jpg";
@@ -81,7 +81,7 @@ const Team = () => {
               education across India and beyond.
             </p>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-[20px] gap-y-[28px] mt-7">
+          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-4 lg:grid-cols-5 gap-x-[20px] gap-y-[28px] mt-7">
 
             {team.map((member, index) => (
               <div
