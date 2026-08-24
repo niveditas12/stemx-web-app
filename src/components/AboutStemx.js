@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   Building2,
   Network,
@@ -138,7 +138,7 @@ const requirements = [
   {
     title: "Area Required",
     basic:
-      "	400 – 500 sq.ft Built-up Area, at a good location accessible and visible to customers, for housing the smart className setup.",
+      "400 – 500 sq.ft Built-up Area, at a good location accessible and visible to customers, for housing the smart className setup.",
     advanced:
       "900 – 1000 sq.ft Built-up Area, at a good location accessible and visible to customers, for housing the smart className setup.",
   },
@@ -161,7 +161,7 @@ const requirements = [
 const partnerBenefits = [
   "Low Cost & High Return Business",
   "24*7 Brand Support",
-  "Established brand",            
+  "Established brand",
   "100% Transparency",
   "Unlimited Growth Opportunity",
   "Quick ROI",
@@ -186,11 +186,164 @@ function CheckIcon() {
 }
 
 const AboutStemx = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  const [isBenefitVisible, setIsBenefitVisible] = useState(false);
+  const [isStatsVisible, setIsStatsVisible] = useState(false);
+  const [isGlobalVisible, setIsGlobalVisible] = useState(false);
+  const [isPartnerVisible, setIsPartnerVisible] = useState(false);
+  
+  const sectionRef = useRef(null);
+  const benefitRef = useRef(null);
+  const statsRef = useRef(null);
+  const globalRef = useRef(null);
+  const partnerRef = useRef(null);
+
+  // For About Section
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsVisible(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => {
+      if (sectionRef.current) {
+        observer.unobserve(sectionRef.current);
+      }
+    };
+  }, []);
+
+  // For Benefits Section
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsBenefitVisible(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      }
+    );
+
+    if (benefitRef.current) {
+      observer.observe(benefitRef.current);
+    }
+
+    return () => {
+      if (benefitRef.current) {
+        observer.unobserve(benefitRef.current);
+      }
+    };
+  }, []);
+
+  // For Stats Section
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsStatsVisible(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      }
+    );
+
+    if (statsRef.current) {
+      observer.observe(statsRef.current);
+    }
+
+    return () => {
+      if (statsRef.current) {
+        observer.unobserve(statsRef.current);
+      }
+    };
+  }, []);
+
+  // For Global Section
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsGlobalVisible(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      }
+    );
+
+    if (globalRef.current) {
+      observer.observe(globalRef.current);
+    }
+
+    return () => {
+      if (globalRef.current) {
+        observer.unobserve(globalRef.current);
+      }
+    };
+  }, []);
+
+  // For Partner Section
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsPartnerVisible(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      }
+    );
+
+    if (partnerRef.current) {
+      observer.observe(partnerRef.current);
+    }
+
+    return () => {
+      if (partnerRef.current) {
+        observer.unobserve(partnerRef.current);
+      }
+    };
+  }, []);
+
   return (
     <>
-      <section className="p-common  xl-screen-padding p-top p-bottom pt-header relative w-full bg-[#f7f9fc]">
-        <div className=" mx-auto">
-          <div className="mb-8 grid grid-cols-1 gap-6 md:grid-cols-[1fr_300px] md:items-start">
+      {/* ABOUT SECTION */}
+      <section ref={sectionRef} className="p-common xl-screen-padding p-top p-bottom pt-header relative w-full bg-[#f7f9fc] overflow-hidden">
+        <div className="mx-auto">
+          <div className={`mb-8 grid grid-cols-1 gap-6 md:grid-cols-[1fr_300px] md:items-start transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             <div>
               <p className="text-small uppercase tracking-[1.5px] text-[#ff7818] font-semibold mb-3">
                 About STEMx
@@ -207,13 +360,19 @@ const AboutStemx = () => {
               education.
             </p>
           </div>
+
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {cards.map((card, index) => {
               const Icon = card.icon;
               return (
                 <div
                   key={index}
-                  className="group min-h-[160px] rounded-xl border border-[#e4e8ef] bg-white p-4 transition-all duration-200 hover:-translate-y-1 hover:border-[#ff7618]/30 hover:shadow-md"
+                  className={`
+                    group min-h-[160px] rounded-xl border border-[#e4e8ef] bg-white p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#ff7618]/30 hover:shadow-md
+                    transition-all duration-500 ease-out
+                    ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}
+                  `}
+                  style={{ transitionDelay: `${index * 0.06 + 0.1}s` }}
                 >
                   <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-lg bg-[#fff1e8] text-[#ff7618]">
                     <Icon size={20} strokeWidth={2} />
@@ -230,9 +389,11 @@ const AboutStemx = () => {
           </div>
         </div>
       </section>
-      <section className="p-common p-top p-bottom relative w-full bg-[#f7f9fc]">
-        <div className=" mx-auto">
-          <div className="mb-8 text-center">
+
+      {/* BENEFITS SECTION */}
+      <section ref={benefitRef} className="p-common p-top p-bottom relative w-full bg-[#f7f9fc] overflow-hidden">
+        <div className="mx-auto">
+          <div className={`mb-8 text-center transition-all duration-700 ease-out ${isBenefitVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             <p className="text-small uppercase tracking-[1.5px] text-[#ff7818] font-semibold mb-3">
               Features & Benefits
             </p>
@@ -247,7 +408,12 @@ const AboutStemx = () => {
               return (
                 <div
                   key={index}
-                  className="min-h-[160px] rounded-xl border border-[#e7ebf2] bg-white p-[18px] transition-all duration-200 hover:-translate-y-1 hover:border-[#ff7618]/30 hover:shadow-md"
+                  className={`
+                    min-h-[160px] rounded-xl border border-[#e7ebf2] bg-white p-[18px] transition-all duration-300 hover:-translate-y-1 hover:border-[#ff7618]/30 hover:shadow-md
+                    transition-all duration-500 ease-out
+                    ${isBenefitVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}
+                  `}
+                  style={{ transitionDelay: `${index * 0.08 + 0.1}s` }}
                 >
                   <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-[#fff2e9] text-[#ff7618]">
                     <Icon size={18} strokeWidth={2} />
@@ -264,9 +430,11 @@ const AboutStemx = () => {
           </div>
         </div>
       </section>
-      <section className="p-common p-top p-bottom relative w-full bg-[#10244d]">
-        <div className=" mx-auto">
-          <div className="mb-8 text-center">
+
+      {/* STATS SECTION */}
+      <section ref={statsRef} className="p-common p-top p-bottom relative w-full bg-[#10244d] overflow-hidden">
+        <div className="mx-auto">
+          <div className={`mb-8 text-center transition-all duration-700 ease-out ${isStatsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             <p className="text-small uppercase tracking-[1.5px] text-[#ff7818] font-semibold mb-3">
               Why Choose Us?
             </p>
@@ -274,11 +442,17 @@ const AboutStemx = () => {
               The Numbers Speak for Themselves
             </h2>
           </div>
+
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {stats.map((stat) => (
+            {stats.map((stat, index) => (
               <div
                 key={stat.label}
-                className="flex h-[85px] flex-col items-center justify-center rounded-xl bg-white px-3 shadow-sm"
+                className={`
+                  flex h-[85px] flex-col items-center justify-center rounded-xl bg-white px-3 shadow-sm
+                  transition-all duration-500 ease-out
+                  ${isStatsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}
+                `}
+                style={{ transitionDelay: `${index * 0.08 + 0.1}s` }}
               >
                 <div className="text-[24px] font-bold leading-none text-[#ff6b1a] sm:text-[26px]">
                   {stat.number}
@@ -291,12 +465,17 @@ const AboutStemx = () => {
           </div>
 
           <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
-            {networkCards.map((card) => {
+            {networkCards.map((card, index) => {
               const Icon = card.icon;
               return (
                 <div
                   key={card.title}
-                  className="min-h-[145px] rounded-xl bg-white p-4 sm:p-[15px] transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
+                  className={`
+                    min-h-[145px] rounded-xl bg-white p-4 sm:p-[15px] transition-all duration-300 hover:-translate-y-1 hover:shadow-md
+                    transition-all duration-500 ease-out
+                    ${isStatsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}
+                  `}
+                  style={{ transitionDelay: `${index * 0.08 + 0.3}s` }}
                 >
                   <div className="mb-3 flex items-center gap-2">
                     <div className="flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-md bg-[#ff7620]">
@@ -325,21 +504,20 @@ const AboutStemx = () => {
         </div>
       </section>
 
-      <section className="p-common p-top p-bottom relative w-full bg-[#f7f9fc]">
-        <div className=" mx-auto">
-
-          <div className="mb-8 text-center">
-              <p className="text-small uppercase tracking-[1.5px] text-[#ff7818] font-semibold mb-3">
+      {/* GLOBAL SECTION */}
+      <section ref={globalRef} className="p-common p-top p-bottom relative w-full bg-[#f7f9fc] overflow-hidden">
+        <div className="mx-auto">
+          <div className={`mb-8 text-center transition-all duration-700 ease-out ${isGlobalVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+            <p className="text-small uppercase tracking-[1.5px] text-[#ff7818] font-semibold mb-3">
               Global Partnerships & Achievements
             </p>
-              <h2 className="text-[#202238] text-[22px] md:text-[24px] lg:text-[28px] font-bold leading-tight">
+            <h2 className="text-[#202238] text-[22px] md:text-[24px] lg:text-[28px] font-bold leading-tight">
               Worldwide Presence & Recognition
             </h2>
           </div>
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-
-            <div className="min-h-[296px] rounded-[12px] bg-[#10234c] px-[20px] py-[20px] text-white transition-all duration-200 hover:-translate-y-1 hover:shadow-lg">
+            <div className={`min-h-[296px] rounded-[12px] bg-[#10234c] px-[20px] py-[20px] text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg transition-all duration-700 ease-out ${isGlobalVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-12'}`}>
               <div className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-[#ff751f] px-3 py-1">
                 <Globe2 size={11} strokeWidth={2.5} />
                 <span className="text-small font-semibold uppercase tracking-wide">
@@ -365,29 +543,34 @@ const AboutStemx = () => {
                 {countries.map((country) => (
                   <div
                     key={country}
-                    className="flex h-[30px] items-center justify-center rounded-full bg-white px-2  text-[14px]
-                    sm:text-[14px] font-medium text-[#ff751f]"
+                    className="flex h-[30px] items-center justify-center rounded-full bg-white px-2 text-[14px] sm:text-[14px] font-medium text-[#ff751f]"
                   >
                     {country}
                   </div>
                 ))}
               </div>
             </div>
-            <div className="min-h-[296px] rounded-[12px] border border-[#e3e7ef] bg-white px-[20px] py-[20px] transition-all duration-200 hover:-translate-y-1 hover:shadow-lg">
+
+            <div className={`min-h-[296px] rounded-[12px] border border-[#e3e7ef] bg-white px-[20px] py-[20px] transition-all duration-300 hover:-translate-y-1 hover:shadow-lg transition-all duration-700 ease-out ${isGlobalVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-12'}`} style={{ transitionDelay: '0.15s' }}>
               <div className="mb-4 flex items-center gap-2.5">
                 <div className="flex h-[42px] w-[42px] items-center justify-center rounded-full bg-[#fff3e9] text-[#ff751f]">
                   <Trophy size={18} strokeWidth={1.8} />
                 </div>
-                <h3 className=" font-semibold text-[18px] md:text-[18px] lg:text-[20px] text-[#24263a]">
+                <h3 className="font-semibold text-[18px] md:text-[18px] lg:text-[20px] text-[#24263a]">
                   Awards & Recognition
                 </h3>
               </div>
 
               <div className="space-y-[7px]">
-                {awards.map((award) => (
+                {awards.map((award, index) => (
                   <div
                     key={award}
-                    className="flex h-[40px] items-center rounded-[9px] border border-[#e5e9f0] bg-[#f8faff] px-[10px]"
+                    className={`
+                      flex h-[40px] items-center rounded-[9px] border border-[#e5e9f0] bg-[#f8faff] px-[10px]
+                      transition-all duration-500 ease-out
+                      ${isGlobalVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}
+                    `}
+                    style={{ transitionDelay: `${index * 0.04 + 0.25}s` }}
                   >
                     <div className="mr-2.5 flex h-[25px] w-[25px] shrink-0 items-center justify-center rounded-full bg-[#ff751f]">
                       <Trophy size={12} strokeWidth={2.5} className="text-white" />
@@ -402,23 +585,24 @@ const AboutStemx = () => {
           </div>
         </div>
       </section>
-      <section className="p-common p-top p-bottom relative w-full bg-white">
-        <div className=" mx-auto">
 
-          <div className="mb-8 text-center">
+      {/* PARTNER SECTION */}
+      <section ref={partnerRef} className="p-common p-top p-bottom relative w-full bg-white overflow-hidden">
+        <div className="mx-auto">
+          <div className={`mb-8 text-center transition-all duration-700 ease-out ${isPartnerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             <div className="text-small uppercase tracking-[1.5px] text-[#ff7818] font-semibold mb-3">
-              Channel Partner USP 
+              Channel Partner USP
             </div>
-              <h2 className="text-[#202238] text-[22px] md:text-[24px] lg:text-[28px] font-bold leading-tight">
+            <h2 className="text-[#202238] text-[22px] md:text-[24px] lg:text-[28px] font-bold leading-tight">
               Have an Incredible Potential
             </h2>
-              <p className="mx-auto mt-3 text-body leading-[1.5] text-[#7a88a4]">
+            <p className="mx-auto mt-3 text-body leading-[1.5] text-[#7a88a4]">
               This is a market in which there are many players as of yet, so it
               makes it all the more attractive and industry to enter.
             </p>
           </div>
 
-          <div className="overflow-hidden rounded-[9px] border border-[#e5e9f1]">
+          <div className={`overflow-hidden rounded-[9px] border border-[#e5e9f1] transition-all duration-700 ease-out ${isPartnerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`} style={{ transitionDelay: '0.1s' }}>
             <div className="grid grid-cols-[175px_1fr_1fr] bg-[#f8faff]">
               <div className="flex items-center px-4 py-3 text-small font-medium uppercase text-[#9aa3b5]">
                 Requirements
@@ -435,8 +619,9 @@ const AboutStemx = () => {
               {requirements.map((item, index) => (
                 <React.Fragment key={item.title}>
                   <div
-                    className={`border-t border-[#e5e9f1] px-4 py-4 text-body font-semibold text-[#4d5870] ${index % 2 === 0 ? "bg-[#f8faff]" : "bg-white"
-                      }`}
+                    className={`border-t border-[#e5e9f1] px-4 py-4 text-body font-semibold text-[#4d5870] ${
+                      index % 2 === 0 ? "bg-[#f8faff]" : "bg-white"
+                    }`}
                   >
                     {item.title}
                   </div>
@@ -454,16 +639,21 @@ const AboutStemx = () => {
           </div>
 
           <div className="mt-20 grid grid-cols-1 gap-6 md:grid-cols-[1.05fr_0.95fr]">
-            <section>
+            <section className={`transition-all duration-700 ease-out ${isPartnerVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-12'}`} style={{ transitionDelay: '0.2s' }}>
               <h2 className="mb-5 text-body font-bold text-[#18213d]">
                 Advantages of STEMx Channel Partner
               </h2>
 
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                {partnerBenefits.map((benefit) => (
+                {partnerBenefits.map((benefit, index) => (
                   <div
                     key={benefit}
-                    className="flex min-h-[28px] items-center gap-2 rounded-md border border-[#e7ebf2] bg-[#f9faff] px-2.5 py-1.5"
+                    className={`
+                      flex min-h-[28px] items-center gap-2 rounded-md border border-[#e7ebf2] bg-[#f9faff] px-2.5 py-1.5
+                      transition-all duration-500 ease-out
+                      ${isPartnerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}
+                    `}
+                    style={{ transitionDelay: `${index * 0.04 + 0.25}s` }}
                   >
                     <CheckIcon />
                     <span className="text-body font-medium text-[#667087]">
@@ -473,16 +663,22 @@ const AboutStemx = () => {
                 ))}
               </div>
             </section>
-            <section className="rounded-[9px] bg-[#112147] p-4 sm:p-5">
+
+            <section className={`rounded-[9px] bg-[#112147] p-4 sm:p-5 transition-all duration-700 ease-out ${isPartnerVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-12'}`} style={{ transitionDelay: '0.3s' }}>
               <h2 className="mb-3 text-body font-semibold text-white">
                 Channel Partner Training Details
               </h2>
 
               <div className="space-y-2">
-                {trainingDetails.map((item) => (
+                {trainingDetails.map((item, index) => (
                   <div
                     key={item}
-                    className="flex items-center justify-between rounded-md bg-white px-3 py-2"
+                    className={`
+                      flex items-center justify-between rounded-md bg-white px-3 py-2
+                      transition-all duration-500 ease-out
+                      ${isPartnerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}
+                    `}
+                    style={{ transitionDelay: `${index * 0.05 + 0.35}s` }}
                   >
                     <span className="text-small font-medium text-[#4f5a70]">
                       {item}
@@ -495,22 +691,20 @@ const AboutStemx = () => {
                   </div>
                 ))}
               </div>
+
               <div className="mt-3 rounded-[10px] bg-[#ff7518] px-4 py-3 text-white">
                 <h3 className="mb-1 text-body font-bold">
                   Revenue Share Structure
                 </h3>
 
                 <p className="text-small leading-[1.5] text-white/95">
-                Buy STEM Kits with STEMx at standard kit cost and sell it at a more profitable
-price with schools/parents. 100% of kits should be purchased from STEMx.
+                  Buy STEM Kits with STEMx at standard kit cost and sell it at a more profitable price with schools/parents. 100% of kits should be purchased from STEMx.
                 </p>
               </div>
             </section>
           </div>
         </div>
       </section>
-
-
     </>
   );
 };

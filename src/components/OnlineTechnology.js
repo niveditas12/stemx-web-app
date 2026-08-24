@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   Clock3,
   Users,
@@ -207,9 +207,16 @@ const details = [
   },
 ];
 
-const ProgramCard = ({ program }) => {
+const ProgramCard = ({ program, index, isVisible }) => {
   return (
-    <div className="overflow-hidden rounded-xl border border-[#e5e7eb] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.02)] transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
+    <div 
+      className={`
+        overflow-hidden rounded-xl border border-[#e5e7eb] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.02)] transition-all duration-300 hover:-translate-y-1 hover:shadow-md
+        transition-all duration-500 ease-out
+        ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}
+      `}
+      style={{ transitionDelay: `${index * 0.06 + 0.1}s` }}
+    >
       <div
         className={`${program.color} flex h-[48px] items-center gap-3 px-3 text-white`}
       >
@@ -217,7 +224,7 @@ const ProgramCard = ({ program }) => {
           {program.icon}
         </div>
 
-        <div className="leading-none py-2"> 
+        <div className="leading-none py-2">
           <h3 className="text-sm font-bold tracking-tight">
             {program.title}
           </h3>
@@ -227,9 +234,9 @@ const ProgramCard = ({ program }) => {
 
       <div className="min-h-[155px] px-3 py-3">
         <ul className="space-y-1.5">
-          {program.items.map((item, index) => (
+          {program.items.map((item, itemIndex) => (
             <li
-              key={index}
+              key={itemIndex}
               className="relative pl-3 text-[11px] leading-[1.4] text-[13px] text-[#4b5563]"
             >
               <span className="absolute left-0 top-1.5 h-1.5 w-1.5 rounded-full bg-[#ff7117]" />
@@ -242,9 +249,16 @@ const ProgramCard = ({ program }) => {
   );
 };
 
-const CourseCard = ({ course }) => {
+const CourseCard = ({ course, index, isVisible }) => {
   return (
-    <div className="flex min-h-[140px] overflow-hidden rounded-xl border border-[#e3e7ed] bg-white transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
+    <div 
+      className={`
+        flex min-h-[140px] overflow-hidden rounded-xl border border-[#e3e7ed] bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-md
+        transition-all duration-500 ease-out
+        ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}
+      `}
+      style={{ transitionDelay: `${index * 0.06 + 0.1}s` }}
+    >
       <div className="w-[27%] shrink-0 overflow-hidden bg-[#eef1f2]">
         {course.image ? (
           <img
@@ -284,9 +298,9 @@ const CourseCard = ({ course }) => {
         </h3>
 
         <ul className="space-y-1">
-          {course.items.map((item, index) => (
+          {course.items.map((item, itemIndex) => (
             <li
-              key={index}
+              key={itemIndex}
               className="relative pl-4 text-[13px] leading-[1.4] text-[#596273]"
             >
               <span className="absolute left-0 top-1.5 h-1.5 w-1.5 rounded-full bg-[#ff7117]" />
@@ -299,9 +313,16 @@ const CourseCard = ({ course }) => {
   );
 };
 
-const KitCourseCard = ({ course }) => {
+const KitCourseCard = ({ course, index, isVisible }) => {
   return (
-    <article className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
+    <article 
+      className={`
+        overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md
+        transition-all duration-500 ease-out
+        ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}
+      `}
+      style={{ transitionDelay: `${index * 0.06 + 0.1}s` }}
+    >
       <div className="h-[135px] overflow-hidden">
         <img
           src={course.image}
@@ -339,51 +360,183 @@ const KitCourseCard = ({ course }) => {
 };
 
 const OnlineTechnology = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  const [isCourseVisible, setIsCourseVisible] = useState(false);
+  const [isKitVisible, setIsKitVisible] = useState(false);
+  const [isPlanVisible, setIsPlanVisible] = useState(false);
+  
+  const sectionRef = useRef(null);
+  const courseRef = useRef(null);
+  const kitRef = useRef(null);
+  const planRef = useRef(null);
+
+  // For Programs Section
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsVisible(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => {
+      if (sectionRef.current) {
+        observer.unobserve(sectionRef.current);
+      }
+    };
+  }, []);
+
+  // For Courses Section
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsCourseVisible(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      }
+    );
+
+    if (courseRef.current) {
+      observer.observe(courseRef.current);
+    }
+
+    return () => {
+      if (courseRef.current) {
+        observer.unobserve(courseRef.current);
+      }
+    };
+  }, []);
+
+  // For Kit Section
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsKitVisible(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      }
+    );
+
+    if (kitRef.current) {
+      observer.observe(kitRef.current);
+    }
+
+    return () => {
+      if (kitRef.current) {
+        observer.unobserve(kitRef.current);
+      }
+    };
+  }, []);
+
+  // For Plan Section
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsPlanVisible(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      }
+    );
+
+    if (planRef.current) {
+      observer.observe(planRef.current);
+    }
+
+    return () => {
+      if (planRef.current) {
+        observer.unobserve(planRef.current);
+      }
+    };
+  }, []);
+
   return (
     <main className="min-h-screen bg-white font-sans text-[#242638]">
-      <section className="border-t border-[#d8c28e] bg-white">
+      {/* PROGRAMS SECTION */}
+      <section ref={sectionRef} className="border-t border-[#d8c28e] bg-white overflow-hidden">
         <div className="p-common p-top pt-header">
-          <p className="text-small text-center uppercase tracking-[1.5px] text-[#ff7818] font-semibold mb-3">
-            Live Online STEM Regular Program
-          </p>
+          <div className={`transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+            <p className="text-small text-center uppercase tracking-[1.5px] text-[#ff7818] font-semibold mb-3">
+              Live Online STEM Regular Program
+            </p>
 
-          <h2 className="text-[#202238] text-center text-[22px] mb-[5px] md:text-[24px] lg:text-[28px] font-bold leading-tight">
-            Science · Technology · Engineering · Math
-          </h2>
+            <h2 className="text-[#202238] text-center text-[22px] mb-[5px] md:text-[24px] lg:text-[28px] font-bold leading-tight">
+              Science · Technology · Engineering · Math
+            </h2>
 
-          <p className="mx-auto text-body text-center leading-[1.5] text-[#7a88a4]">
-            Online STEM Curriculum with Live Mentor — 3+ Years in Online
-            Learning · Labs · Curriculum
-            <br />
-            · Competitions · Support
-          </p>
+            <p className="mx-auto text-body text-center leading-[1.5] text-[#7a88a4]">
+              Online STEM Curriculum with Live Mentor — 3+ Years in Online
+              Learning · Labs · Curriculum
+              <br />
+              · Competitions · Support
+            </p>
+          </div>
+
           <div className="mt-8 grid grid-cols-2 gap-4 pb-8 sm:grid-cols-4">
-            {programs.map((program) => (
-              <ProgramCard key={program.title} program={program} />
+            {programs.map((program, index) => (
+              <ProgramCard key={program.title} program={program} index={index} isVisible={isVisible} />
             ))}
           </div>
         </div>
       </section>
-      <section className="bg-[#f6f8fc] p-common p-bottom pt-[40px]">
-        <div className="mx-auto">
-          <p className="text-small text-center uppercase tracking-[1.5px] text-[#ff7818] font-semibold mb-3">
-            Online Sessions With Interactive Software Platforms
-          </p>
 
-          <h2 className="text-[#202238] text-center text-[22px] md:text-[24px] lg:text-[28px] font-bold leading-tight">
-            Explore Our Course Modules
-          </h2>
+      {/* COURSES SECTION */}
+      <section ref={courseRef} className="bg-[#f6f8fc] p-common p-bottom pt-[40px] overflow-hidden">
+        <div className="mx-auto">
+          <div className={`transition-all duration-700 ease-out ${isCourseVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+            <p className="text-small text-center uppercase tracking-[1.5px] text-[#ff7818] font-semibold mb-3">
+              Online Sessions With Interactive Software Platforms
+            </p>
+
+            <h2 className="text-[#202238] text-center text-[22px] md:text-[24px] lg:text-[28px] font-bold leading-tight">
+              Explore Our Course Modules
+            </h2>
+          </div>
 
           <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {courses.map((course) => (
-              <CourseCard key={course.title} course={course} />
+            {courses.map((course, index) => (
+              <CourseCard key={course.title} course={course} index={index} isVisible={isCourseVisible} />
             ))}
           </div>
         </div>
       </section>
-      <section className="p-common p-top p-bottom relative w-full bg-slate-50">
+
+      {/* KIT SECTION */}
+      <section ref={kitRef} className="p-common p-top p-bottom relative w-full bg-slate-50 overflow-hidden">
         <div className="mx-auto rounded-xl bg-white px-5 py-8 sm:px-8">
-          <div className="mb-6 text-center">
+          <div className={`mb-6 text-center transition-all duration-700 ease-out ${isKitVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             <p className="text-small uppercase tracking-[1.5px] text-[#ff7818] font-semibold mb-3">
               Hands-on learning
             </p>
@@ -394,15 +547,17 @@ const OnlineTechnology = () => {
           </div>
 
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {kitCourses.map((course) => (
-              <KitCourseCard key={course.title} course={course} />
+            {kitCourses.map((course, index) => (
+              <KitCourseCard key={course.title} course={course} index={index} isVisible={isKitVisible} />
             ))}
           </div>
         </div>
       </section>
-      <section className="p-common p-top p-bottom relative w-full bg-white">
+
+      {/* PLAN SECTION */}
+      <section ref={planRef} className="p-common p-top p-bottom relative w-full bg-white overflow-hidden">
         <div className="mx-auto">
-          <div className="mb-8 text-center">
+          <div className={`mb-8 text-center transition-all duration-700 ease-out ${isPlanVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             <p className="text-small uppercase tracking-[1.5px] text-[#ff7818] font-semibold mb-3">
               PROGRAM DETAILS
             </p>
@@ -419,14 +574,19 @@ const OnlineTechnology = () => {
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_360px]">
             <div>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                {plans.map((plan) => (
+                {plans.map((plan, index) => (
                   <div
                     key={plan.duration}
-                    className={`flex min-h-[150px] flex-col rounded-xl border px-5 py-5 text-center transition hover:-translate-y-1 hover:shadow-md ${
-                      plan.active
+                    className={`
+                      flex min-h-[150px] flex-col rounded-xl border px-5 py-5 text-center transition duration-300 hover:-translate-y-1 hover:shadow-md
+                      transition-all duration-500 ease-out
+                      ${isPlanVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}
+                      ${plan.active
                         ? "border-orange-500 bg-orange-500"
                         : "border-slate-200 bg-white"
-                    }`}
+                      }
+                    `}
+                    style={{ transitionDelay: `${index * 0.06 + 0.1}s` }}
                   >
                     <h2
                       className={`text-lg font-bold ${
@@ -474,7 +634,8 @@ const OnlineTechnology = () => {
                   </div>
                 ))}
               </div>
-              <div className="mt-4 flex items-center gap-3 rounded-full border border-slate-100 bg-slate-50 px-5 py-3">
+
+              <div className={`mt-4 flex items-center gap-3 rounded-full border border-slate-100 bg-slate-50 px-5 py-3 transition-all duration-700 ease-out ${isPlanVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`} style={{ transitionDelay: '0.2s' }}>
                 <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-orange-400">
                   <Info size={10} className="text-orange-500" />
                 </div>
@@ -485,7 +646,9 @@ const OnlineTechnology = () => {
                 </p>
               </div>
             </div>
-            <div className="rounded-2xl bg-[#10224b] px-6 py-5 text-white transition-all duration-200 hover:-translate-y-1 hover:shadow-lg">
+
+            {/* DETAILS CARD - Right se aayega */}
+            <div className={`rounded-2xl bg-[#10224b] px-6 py-5 text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg transition-all duration-700 ease-out ${isPlanVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-12'}`} style={{ transitionDelay: '0.15s' }}>
               <h2 className="mb-3 text-lg font-bold">Program Details</h2>
 
               <div>

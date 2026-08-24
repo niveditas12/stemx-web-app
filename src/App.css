@@ -256,3 +256,158 @@ p { font-size: 16px; }
 .font-lato {
   font-family: 'Lato', sans-serif;
 }
+
+/* ============================================
+   ANIMATIONS - YEH SABSE IMPORTANT HAI
+   ============================================ */
+
+/* Left se aane wala animation */
+@keyframes slideInLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-80px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Right se aane wala animation */
+@keyframes slideInRight {
+  0% {
+    opacity: 0;
+    transform: translateX(80px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Thoda premium bounce effect ke saath */
+@keyframes slideInLeftPremium {
+  0% {
+    opacity: 0;
+    transform: translateX(-120px);
+  }
+  60% {
+    opacity: 1;
+    transform: translateX(15px);
+  }
+  80% {
+    transform: translateX(-5px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRightPremium {
+  0% {
+    opacity: 0;
+    transform: translateX(120px);
+  }
+  60% {
+    opacity: 1;
+    transform: translateX(-15px);
+  }
+  80% {
+    transform: translateX(5px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* --- ACTIVE CLASSES --- */
+
+/* Simple version - React mein 'animate-left' use kar rahe ho */
+.animate-left {
+  animation: slideInLeft 0.8s ease-out forwards;
+}
+
+.animate-right {
+  animation: slideInRight 0.8s ease-out forwards;
+}
+
+/* Premium version - agar chahe toh 'animate-left-premium' use karo */
+.animate-left-premium {
+  animation: slideInLeftPremium 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-right-premium {
+  animation: slideInRightPremium 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Thoda delay add karne ke liye */
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+.delay-5 { animation-delay: 0.5s; }
+
+/* Mobile par animation disable karna ho toh */
+@media (max-width: 768px) {
+  .animate-left,
+  .animate-right,
+  .animate-left-premium,
+  .animate-right-premium {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+/* ============================================
+   SIMPLE AESTHETIC ANIMATIONS
+   ============================================ */
+
+/* Simple Fade Up */
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+/* Simple Fade */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-fade {
+  animation: fadeIn 0.8s ease-out forwards;
+  opacity: 0;
+}
+/* In your global CSS or component CSS */
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.duration-500 {
+  transition-duration: 500ms;
+}
+
+.duration-700 {
+  transition-duration: 700ms;
+}
+
+.ease-out {
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+}

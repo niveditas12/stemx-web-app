@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   Lightbulb,
   UsersRound,
@@ -180,6 +180,8 @@ const CompetitionCard = ({
   button,
   scrollTo,
   image,
+  index,
+  isVisible,
 }) => {
   const handleClick = () => {
     if (scrollTo) {
@@ -194,7 +196,14 @@ const CompetitionCard = ({
   };
 
   return (
-    <div className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
+    <div 
+      className={`
+        overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md
+        transition-all duration-500 ease-out
+        ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}
+      `}
+      style={{ transitionDelay: `${index * 0.08 + 0.15}s` }}
+    >
       <div
         className="relative h-[152px] bg-cover bg-center"
         style={{ backgroundImage: `url(${image})` }}
@@ -233,7 +242,7 @@ const CompetitionCard = ({
   );
 };
 
-function MissionCard({ card }) {
+function MissionCard({ card, index, isVisible }) {
   const Icon = card.icon;
 
   const colors = {
@@ -252,7 +261,14 @@ function MissionCard({ card }) {
   };
 
   return (
-    <div className="rounded-xl border border-[#e7eaf0] mb-16 mt-10 bg-white px-4 py-3.5 shadow-[0_1px_4px_rgba(15,23,42,0.02)] transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
+    <div 
+      className={`
+        rounded-xl border border-[#e7eaf0] mb-16 mt-10 bg-white px-4 py-3.5 shadow-[0_1px_4px_rgba(15,23,42,0.02)] transition-all duration-300 hover:-translate-y-1 hover:shadow-md
+        transition-all duration-500 ease-out
+        ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}
+      `}
+      style={{ transitionDelay: `${index * 0.1 + 0.1}s` }}
+    >
       <div
         className={`mb-2.5 flex h-5 w-5 items-center justify-center rounded-full ${colors[card.color].icon}`}
       >
@@ -276,11 +292,18 @@ function MissionCard({ card }) {
   );
 }
 
-function SDGCard({ card }) {
+function SDGCard({ card, index, isVisible }) {
   const Icon = card.icon;
 
   return (
-    <div className="flex min-h-[80px] flex-1 flex-col rounded-xl bg-[#20457d] px-3 py-2.5 transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
+    <div 
+      className={`
+        flex min-h-[80px] flex-1 flex-col rounded-xl bg-[#20457d] px-3 py-2.5 transition-all duration-300 hover:-translate-y-1 hover:shadow-md
+        transition-all duration-500 ease-out
+        ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}
+      `}
+      style={{ transitionDelay: `${index * 0.08 + 0.2}s` }}
+    >
       <div className="mb-2 flex h-5 w-5 items-center justify-center rounded-full bg-[#f47c20] text-white">
         <Icon size={10} strokeWidth={2.5} />
       </div>
@@ -355,27 +378,29 @@ function CategoryCard({
   points,
   stats,
   process,
+  index,
+  isVisible,
 }) {
   const isOpen = type === "open";
 
   return (
     <div
-      className={`overflow-hidden rounded-xl border ${isOpen ? "border-[#ff7518]" : "border-[#23457b]"
-        } bg-white transition-all duration-200 hover:-translate-y-1 hover:shadow-md`}
+      className={`
+        overflow-hidden rounded-xl border ${isOpen ? "border-[#ff7518]" : "border-[#23457b]"} bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-md
+        transition-all duration-500 ease-out
+        ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}
+      `}
+      style={{ transitionDelay: `${index * 0.1 + 0.2}s` }}
     >
       <div
-        className={`flex h-[40px] items-center justify-between px-3.5 ${isOpen ? "bg-[#ff7518]" : "bg-[#23457b]"
-          }`}
+        className={`flex h-[40px] items-center justify-between px-3.5 ${isOpen ? "bg-[#ff7518]" : "bg-[#23457b]"}`}
       >
         <h3 className="text-[14px] md:text-[14px] lg:text-[14px] leading-[1.4] font-bold text-white">
           {title}
         </h3>
 
         <span
-          className={`rounded-full px-4 py-[6px] text-[11px] font-medium ${isOpen
-            ? "bg-white text-[#ff7518]"
-            : "bg-white text-[#ff7518]"
-            }`}
+          className={`rounded-full px-4 py-[6px] text-[11px] font-medium ${isOpen ? "bg-white text-[#ff7518]" : "bg-white text-[#ff7518]"}`}
         >
           {badge}
         </span>
@@ -383,17 +408,12 @@ function CategoryCard({
 
       <div className="px-3 py-3">
         <div className="space-y-2">
-          {points.map((point, index) => (
-            <div key={index} className="flex items-start gap-2">
+          {points.map((point, pointIndex) => (
+            <div key={pointIndex} className="flex items-start gap-2">
               <div
-                className={`mt-[7px] flex h-[10px] w-[10px] shrink-0 items-center justify-center rounded-full ${isOpen ? "bg-[#ff7518]" : "bg-[#23457b]"
-                  }`}
+                className={`mt-[7px] flex h-[10px] w-[10px] shrink-0 items-center justify-center rounded-full ${isOpen ? "bg-[#ff7518]" : "bg-[#23457b]"}`}
               >
-                <Check
-                  size={6}
-                  strokeWidth={3}
-                  className="text-white"
-                />
+                <Check size={6} strokeWidth={3} className="text-white" />
               </div>
 
               <p className="text-[14px] leading-[1.5] text-[#404a60]">
@@ -422,10 +442,10 @@ function CategoryCard({
               </h4>
 
               <div className="flex flex-wrap gap-x-1 gap-y-1">
-                {process.map((item, index) => (
+                {process.map((item, itemIndex) => (
                   <StepItem
-                    key={index}
-                    number={index + 1}
+                    key={itemIndex}
+                    number={itemIndex + 1}
                     text={item}
                   />
                 ))}
@@ -444,10 +464,10 @@ function CategoryCard({
                   "Decide Your Team",
                   "Showcase at Venue",
                   "Get... Set... Go...",
-                ].map((item, index) => (
+                ].map((item, itemIndex) => (
                   <StepItem
-                    key={index}
-                    number={index + 1}
+                    key={itemIndex}
+                    number={itemIndex + 1}
                     text={item}
                   />
                 ))}
@@ -471,17 +491,170 @@ const scrollToTheme = () => {
 };
 
 const WhyParticipate = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  const [isCompetitionVisible, setIsCompetitionVisible] = useState(false);
+  const [isIRLVisible, setIsIRLVisible] = useState(false);
+  const [isThemeVisible, setIsThemeVisible] = useState(false);
+  const [isCategoryVisible, setIsCategoryVisible] = useState(false);
+  
+  const sectionRef = useRef(null);
+  const competitionRef = useRef(null);
+  const irlRef = useRef(null);
+  const themeRef = useRef(null);
+  const categoryRef = useRef(null);
+
+  // For Benefits Section
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsVisible(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => {
+      if (sectionRef.current) {
+        observer.unobserve(sectionRef.current);
+      }
+    };
+  }, []);
+
+  // For Competition Section
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsCompetitionVisible(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      }
+    );
+
+    if (competitionRef.current) {
+      observer.observe(competitionRef.current);
+    }
+
+    return () => {
+      if (competitionRef.current) {
+        observer.unobserve(competitionRef.current);
+      }
+    };
+  }, []);
+
+  // For IRL Section
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsIRLVisible(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      }
+    );
+
+    if (irlRef.current) {
+      observer.observe(irlRef.current);
+    }
+
+    return () => {
+      if (irlRef.current) {
+        observer.unobserve(irlRef.current);
+      }
+    };
+  }, []);
+
+  // For Theme Section
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsThemeVisible(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      }
+    );
+
+    if (themeRef.current) {
+      observer.observe(themeRef.current);
+    }
+
+    return () => {
+      if (themeRef.current) {
+        observer.unobserve(themeRef.current);
+      }
+    };
+  }, []);
+
+  // For Category Section
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsCategoryVisible(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      }
+    );
+
+    if (categoryRef.current) {
+      observer.observe(categoryRef.current);
+    }
+
+    return () => {
+      if (categoryRef.current) {
+        observer.unobserve(categoryRef.current);
+      }
+    };
+  }, []);
+
   return (
     <>
-      <section className="p-common p-top p-bottom relative xl-screen-padding w-full bg-[#f7f9fc]">
-        <div >
-          <div className="mb-1 text-center">
+      {/* WHY PARTICIPATE SECTION */}
+      <section ref={sectionRef} className="p-common p-top p-bottom relative xl-screen-padding w-full bg-[#f7f9fc] overflow-hidden">
+        <div>
+          <div className={`mb-1 text-center transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             <p className="text-small uppercase tracking-[1.5px] text-[#ff7818] font-semibold mb-3">
               WHY JOIN?
             </p>
           </div>
 
-          <h2 className="text-[#202238] text-[22px] text-center mb-[25px] md:text-[24px] lg:text-[28px] font-bold leading-tight">
+          <h2 className={`text-[#202238] text-[22px] text-center mb-[25px] md:text-[24px] lg:text-[28px] font-bold leading-tight transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`} style={{ transitionDelay: '0.1s' }}>
             Why Participate in Competitions?
           </h2>
 
@@ -492,14 +665,15 @@ const WhyParticipate = () => {
               return (
                 <div
                   key={index}
-                  className="min-h-[140px] rounded-[12px] border border-[#e5e8ee] bg-white px-[16px] py-[14px] transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
+                  className={`
+                    min-h-[140px] rounded-[12px] border border-[#e5e8ee] bg-white px-[16px] py-[14px] transition-all duration-300 hover:-translate-y-1 hover:shadow-md
+                    transition-all duration-500 ease-out
+                    ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}
+                  `}
+                  style={{ transitionDelay: `${index * 0.06 + 0.2}s` }}
                 >
                   <div className="mb-[10px] flex h-[32px] w-[32px] items-center justify-center rounded-[8px] bg-[#fff3e8]">
-                    <Icon
-                      size={16}
-                      strokeWidth={1.8}
-                      className="text-[#ff7518]"
-                    />
+                    <Icon size={16} strokeWidth={1.8} className="text-[#ff7518]" />
                   </div>
 
                   <h3 className="text-[18px] md:text-[20px] lg:text-[20px] font-semibold leading-[1.2]">
@@ -515,9 +689,11 @@ const WhyParticipate = () => {
           </div>
         </div>
       </section>
-      <section className="p-common xl-screen-padding p-top p-bottom relative w-full bg-white">
-        <div >
-          <div className="mb-4">
+
+      {/* COMPETITIONS SECTION */}
+      <section ref={competitionRef} className="p-common xl-screen-padding p-top p-bottom relative w-full bg-white overflow-hidden">
+        <div>
+          <div className={`mb-4 transition-all duration-700 ease-out ${isCompetitionVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             <p className="text-small uppercase tracking-[1.5px] text-[#ff7818] font-semibold mb-3">
               Competitions
             </p>
@@ -527,25 +703,27 @@ const WhyParticipate = () => {
             </h2>
 
             <p className="mx-auto text-body leading-[1.5] text-[#7a88a4]">
-              Schools can participate in national and international robotics &
-              AI competitions.
+              Schools can participate in national and international robotics & AI competitions.
             </p>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {competitions.map((competition) => (
+            {competitions.map((competition, index) => (
               <CompetitionCard
                 key={competition.title}
                 {...competition}
+                index={index}
+                isVisible={isCompetitionVisible}
               />
             ))}
           </div>
         </div>
       </section>
-      <section id="irl-section" className="p-common xl-screen-padding p-top p-bottom relative w-full bg-[#203f73]">
-        <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-10">
 
-          <div className="max-w-xl">
+      {/* IRL SECTION */}
+      <section ref={irlRef} id="irl-section" className="p-common xl-screen-padding p-top p-bottom relative w-full bg-[#203f73] overflow-hidden">
+        <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-10">
+          <div className={`max-w-xl transition-all duration-700 ease-out ${isIRLVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-12'}`}>
             <span className="inline-flex items-center rounded-full bg-[#ff7918] px-3 py-1 text-small font-semibold uppercase tracking-wide text-white">
               Welcome to
             </span>
@@ -564,8 +742,7 @@ const WhyParticipate = () => {
               </p>
 
               <p className="mt-2 max-w-md text-body leading-relaxed text-gray-300">
-                A Journey Towards Sustainable Eating – Join us for India's
-                Biggest Robotics Competition
+                A Journey Towards Sustainable Eating – Join us for India's Biggest Robotics Competition
               </p>
             </div>
 
@@ -605,7 +782,7 @@ const WhyParticipate = () => {
             </div>
           </div>
 
-          <div className="flex justify-center lg:justify-end">
+          <div className={`flex justify-center lg:justify-end transition-all duration-700 ease-out ${isIRLVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-12'}`} style={{ transitionDelay: '0.15s' }}>
             <div className="relative w-full max-w-[590px] overflow-hidden rounded-lg">
               <img
                 src={robot1}
@@ -615,19 +792,19 @@ const WhyParticipate = () => {
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/10 to-transparent" />
             </div>
           </div>
-
         </div>
       </section>
 
-      <section id="theme-section" className="p-common xl-screen-padding p-top p-bottom relative w-full bg-[#f7f9fc]">
-        <div >
+      {/* THEME SECTION */}
+      <section ref={themeRef} id="theme-section" className="p-common xl-screen-padding p-top p-bottom relative w-full bg-[#f7f9fc] overflow-hidden">
+        <div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {missionCards.map((card, index) => (
-              <MissionCard key={index} card={card} />
+              <MissionCard key={index} card={card} index={index} isVisible={isThemeVisible} />
             ))}
           </div>
 
-          <div className="mt-8 rounded-xl bg-[#11284f] px-5 py-5 sm:px-6">
+          <div className={`mt-8 rounded-xl bg-[#11284f] px-5 py-5 sm:px-6 transition-all duration-700 ease-out ${isThemeVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`} style={{ transitionDelay: '0.3s' }}>
             <div className="relative flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
                 <p className="mb-1 text-small font-bold tracking-[0.08em] text-[#f47c20]">
@@ -639,10 +816,7 @@ const WhyParticipate = () => {
                 </h1>
 
                 <p className="mt-2 max-w-[600px] text-body leading-[1.5] text-[#c6d1e4]">
-                  The mission this year is to build a robot/project that supports
-                  the way we grow, share, and consume food. Your project should
-                  focus around at least one of the SDG 2 goals of sustainable
-                  development.
+                  The mission this year is to build a robot/project that supports the way we grow, share, and consume food. Your project should focus around at least one of the SDG 2 goals of sustainable development.
                 </p>
               </div>
 
@@ -658,25 +832,26 @@ const WhyParticipate = () => {
 
             <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               {sdgCards.map((card, index) => (
-                <SDGCard key={index} card={card} />
+                <SDGCard key={index} card={card} index={index} isVisible={isThemeVisible} />
               ))}
             </div>
           </div>
         </div>
       </section>
 
-      <section className="p-common xl-screen-padding p-top p-bottom relative w-full bg-white">
-        <div className="">
-          <div className="mb-6 text-center">
+      {/* CATEGORY SECTION */}
+      <section ref={categoryRef} className="p-common xl-screen-padding p-top p-bottom relative w-full bg-white overflow-hidden">
+        <div>
+          <div className={`mb-6 text-center transition-all duration-700 ease-out ${isCategoryVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             <p className="mb-3 text-small font-semibold uppercase tracking-[1.5px] text-[#ff7518]">
               Compete
             </p>
-            <h1 className="text-[22px] md:text-[24px] lg:text-[28px] font-bold font-bold leading-none text-[#20263a]">
+            <h1 className="text-[22px] md:text-[24px] lg:text-[28px] font-bold leading-none text-[#20263a]">
               Explore Our Categories
             </h1>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 ">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             <CategoryCard
               type="open"
               title="IRL Open Category"
@@ -684,6 +859,8 @@ const WhyParticipate = () => {
               points={openPoints}
               stats={openStats}
               process={processOpen}
+              index={0}
+              isVisible={isCategoryVisible}
             />
 
             <CategoryCard
@@ -693,6 +870,8 @@ const WhyParticipate = () => {
               points={regularPoints}
               stats={regularStats}
               process={processRegular}
+              index={1}
+              isVisible={isCategoryVisible}
             />
           </div>
         </div>

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { SlidersHorizontal, ChevronDown, MessageCircle, X } from "lucide-react";
 
 import product1 from "../assets/images/product12.jpg";
@@ -231,6 +231,66 @@ const gradeFilters = [
 const FeaturedProducts = () => {
   const [selectedGrade, setSelectedGrade] = useState("All Grades");
   const [isFilterOpen, setIsFilterOpen] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
+  const [isCtaVisible, setIsCtaVisible] = useState(false);
+  const sectionRef = useRef(null);
+  const ctaSectionRef = useRef(null);
+
+  // For Products Section
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsVisible(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => {
+      if (sectionRef.current) {
+        observer.unobserve(sectionRef.current);
+      }
+    };
+  }, []);
+
+  // For CTA Section
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsCtaVisible(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      }
+    );
+
+    if (ctaSectionRef.current) {
+      observer.observe(ctaSectionRef.current);
+    }
+
+    return () => {
+      if (ctaSectionRef.current) {
+        observer.unobserve(ctaSectionRef.current);
+      }
+    };
+  }, []);
 
   const filteredProducts = selectedGrade === "All Grades"
     ? allProducts
@@ -238,11 +298,16 @@ const FeaturedProducts = () => {
 
   return (
     <>
-      <section id="featured-products" className="p-common xl-screen-padding p-top p-bottom pt-header relative w-full bg-[#f7f9fc] scroll-mt-20">
+      <section 
+        id="featured-products" 
+        ref={sectionRef}
+        className="p-common xl-screen-padding p-top p-bottom pt-header relative w-full bg-[#f7f9fc] scroll-mt-20 overflow-hidden"
+      >
         <div className="">
 
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-            <div>
+            {/* LEFT CONTENT - Left se aayega */}
+            <div className={`transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-12'}`}>
               <p className="text-small uppercase tracking-[1.5px] text-[#ff7818] font-semibold mb-3">
                 Our Catalogue
               </p>
@@ -255,7 +320,9 @@ const FeaturedProducts = () => {
                 {filteredProducts.length} premium STEM education products — all orderable via WhatsApp
               </p>
             </div>
-            <div className="flex items-center gap-3 relative">
+
+            {/* RIGHT CONTENT (Filter) - Right se aayega */}
+            <div className={`flex items-center gap-3 relative transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-12'}`} style={{ transitionDelay: '0.1s' }}>
               <button
                 onClick={() => setIsFilterOpen(!isFilterOpen)}
                 className="
@@ -344,6 +411,7 @@ const FeaturedProducts = () => {
 
             </div>
           </div>
+
           {filteredProducts.length === 0 ? (
             <div className="text-center py-12">
               <p className="text-[#7a88a4] text-body">No products found for this grade range.</p>
@@ -360,7 +428,7 @@ const FeaturedProducts = () => {
               {filteredProducts.map((product, index) => (
                 <div
                   key={index}
-                  className="
+                  className={`
                     bg-white
                     border border-[#e3e8ef]
                     rounded-[20px]
@@ -372,7 +440,10 @@ const FeaturedProducts = () => {
                     flex
                     flex-col
                     min-h-[380px]
-                  "
+                    transition-all duration-500 ease-out
+                    ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}
+                  `}
+                  style={{ transitionDelay: `${index * 0.05}s` }}
                 >
                   <div className="relative w-full h-[200px] overflow-hidden">
 
@@ -472,10 +543,14 @@ const FeaturedProducts = () => {
         </div>
       </section>
 
-      <section className="p-common p-bottom xl-screen-padding relative w-full bg-[#f7f9fc]">
+      {/* CTA SECTION */}
+      <section 
+        ref={ctaSectionRef}
+        className="p-common p-bottom xl-screen-padding relative w-full bg-[#f7f9fc] overflow-hidden"
+      >
         <div className="">
           <div
-            className="
+            className={`
               w-full
               bg-[#214477]
               rounded-[14px]
@@ -491,7 +566,9 @@ const FeaturedProducts = () => {
               sm:items-center
               justify-between
               gap-6
-            "
+              transition-all duration-700 ease-out
+              ${isCtaVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}
+            `}
           >
             <div>
               <h2 className="text-white text-[22px] md:text-[24px] lg:text-[28px] font-bold leading-tight">

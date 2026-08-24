@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Bot,
@@ -68,6 +68,66 @@ const studioImages = [
 
 const TechnologySection = () => {
   const navigate = useNavigate();
+  const [isVisible, setIsVisible] = useState(false);
+  const [isStudioVisible, setIsStudioVisible] = useState(false);
+  const sectionRef = useRef(null);
+  const studioRef = useRef(null);
+
+  // For Technology Section
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsVisible(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => {
+      if (sectionRef.current) {
+        observer.unobserve(sectionRef.current);
+      }
+    };
+  }, []);
+
+  // For Studio Section
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsStudioVisible(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      }
+    );
+
+    if (studioRef.current) {
+      observer.observe(studioRef.current);
+    }
+
+    return () => {
+      if (studioRef.current) {
+        observer.unobserve(studioRef.current);
+      }
+    };
+  }, []);
 
   const handleViewProducts = () => {
     navigate('/products');
@@ -85,15 +145,17 @@ const TechnologySection = () => {
   return (
     <section className="w-full overflow-hidden">
 
-      <div className="relative xl-screen-padding bg-white p-common p-top p-bottom">
+      {/* TECHNOLOGY SECTION */}
+      <div ref={sectionRef} className="relative xl-screen-padding bg-white p-common p-top p-bottom overflow-hidden">
         <div className="mx-auto flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
 
-          <div className="w-full lg:max-w-[500px]">
+          {/* LEFT CONTENT - Left se aayega */}
+          <div className={`w-full lg:max-w-[500px] transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-12'}`}>
             <p className="mb-3 text-small font-semibold uppercase tracking-[1.5px] text-[#ff7518]">
               OUR PRODUCTS AND SERVICES
             </p>
 
-            <h1 className="text-[22px] md:text-[24px] lg:text-[28px] font-bold font-bold leading-none text-[#20263a]">
+            <h1 className="text-[22px] md:text-[24px] lg:text-[28px] font-bold leading-none text-[#20263a]">
               Technology-Driven, Future-Ready
               <br />
               Solutions
@@ -122,13 +184,20 @@ const TechnologySection = () => {
               </button>
             </div>
           </div>
-          <div className="grid w-full grid-cols-2 gap-2.5 sm:grid-cols-4 lg:max-w-[500px]">
+
+          {/* RIGHT CONTENT - Right se aayega */}
+          <div className={`grid w-full grid-cols-2 gap-2.5 sm:grid-cols-4 lg:max-w-[500px] transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-12'}`} style={{ transitionDelay: '0.15s' }}>
             {technologies.map((item, index) => {
               const Icon = item.icon;
               return (
                 <div
                   key={index}
-                  className="flex min-h-[120px] flex-col items-center justify-center rounded-xl border border-gray-100 bg-white p-2 shadow-[0_3px_15px_rgba(0,0,0,0.04)] transition duration-300 hover:-translate-y-1 hover:border-orange-100 hover:shadow-md"
+                  className={`
+                    flex min-h-[120px] flex-col items-center justify-center rounded-xl border border-gray-100 bg-white p-2 shadow-[0_3px_15px_rgba(0,0,0,0.04)] transition duration-300 hover:-translate-y-1 hover:border-orange-100 hover:shadow-md
+                    transition-all duration-500 ease-out
+                    ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}
+                  `}
+                  style={{ transitionDelay: `${index * 0.05 + 0.2}s` }}
                 >
                   <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-orange-50 text-orange-500">
                     <Icon size={20} strokeWidth={1.8} />
@@ -144,15 +213,16 @@ const TechnologySection = () => {
         </div>
       </div>
 
-      <div className="border-t-[3px] border-orange-500 bg-[#102650] p-common p-top p-bottom">
+      {/* STUDIO SECTION */}
+      <div ref={studioRef} className="border-t-[3px] border-orange-500 bg-[#102650] p-common p-top p-bottom overflow-hidden">
         <div className="max-w-[1400px] mx-auto">
 
-          <div className="mb-8 text-center">
+          <div className={`mb-8 text-center transition-all duration-700 ease-out ${isStudioVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             <p className="mb-3 text-small font-semibold uppercase tracking-[1.5px] text-[#ff7518]">
               SNEAK PEEK
             </p>
 
-            <h1 className="text-[22px] md:text-[24px] lg:text-[28px] font-bold font-bold leading-none text-white">
+            <h1 className="text-[22px] md:text-[24px] lg:text-[28px] font-bold leading-none text-white">
               Inside STEMx Studios
             </h1>
 
@@ -166,7 +236,12 @@ const TechnologySection = () => {
             {studioImages.map((image, index) => (
               <div
                 key={index}
-                className="group relative aspect-[1.35/1] overflow-hidden rounded-xl"
+                className={`
+                  group relative aspect-[1.35/1] overflow-hidden rounded-xl
+                  transition-all duration-500 ease-out
+                  ${isStudioVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}
+                `}
+                style={{ transitionDelay: `${index * 0.06 + 0.1}s` }}
               >
                 <img
                   src={image}

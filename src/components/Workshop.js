@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   Plane,
   Rocket,
@@ -78,11 +78,18 @@ const supportPrograms = [
   },
 ];
 
-const WorkshopCard = ({ item }) => {
+const WorkshopCard = ({ item, index, isVisible }) => {
   const Icon = item.icon;
 
   return (
-    <div className="rounded-[12px] border border-[#e6eaf2] bg-white px-4 py-3.5 transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_6px_18px_rgba(0,0,0,0.07)]">
+    <div 
+      className={`
+        rounded-[12px] border border-[#e6eaf2] bg-white px-4 py-3.5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_6px_18px_rgba(0,0,0,0.07)]
+        transition-all duration-500 ease-out
+        ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}
+      `}
+      style={{ transitionDelay: `${index * 0.06}s` }}
+    >
       <div className="mb-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-[#fff3e9] text-[#ff7418]">
         <Icon size={14} strokeWidth={2} />
       </div>
@@ -91,22 +98,25 @@ const WorkshopCard = ({ item }) => {
         {item.title}
       </h3>
 
-      <p className="
-                    text-[#73819a]
-                    text-[15px] md:text-[16px] lg:text-[15px]
-                    leading-[1.5]
-                    mt-[8px]
-                  ">        {item.description}
+      <p className="text-[#73819a] text-[15px] md:text-[16px] lg:text-[15px] leading-[1.5] mt-[8px]">
+        {item.description}
       </p>
     </div>
   );
 };
 
-const SupportCard = ({ item }) => {
+const SupportCard = ({ item, index, isVisible }) => {
   const Icon = item.icon;
 
   return (
-    <div className="rounded-[12px] border border-[#e5eaf3] bg-[#f8faff] px-4 py-3.5 transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_6px_18px_rgba(0,0,0,0.07)]">
+    <div 
+      className={`
+        rounded-[12px] border border-[#e5eaf3] bg-[#f8faff] px-4 py-3.5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_6px_18px_rgba(0,0,0,0.07)]
+        transition-all duration-500 ease-out
+        ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}
+      `}
+      style={{ transitionDelay: `${index * 0.08 + 0.2}s` }}
+    >
       <div className="mb-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-[#fff3e9] text-[#ff7418]">
         <Icon size={14} strokeWidth={2} />
       </div>
@@ -115,25 +125,83 @@ const SupportCard = ({ item }) => {
         {item.title}
       </h3>
 
-      <p className="
-                    text-[#73819a]
-                    text-[15px] md:text-[16px] lg:text-[15px]
-                    leading-[1.5]
-                    mt-[8px]
-                  ">        {item.description}
+      <p className="text-[#73819a] text-[15px] md:text-[16px] lg:text-[15px] leading-[1.5] mt-[8px]">
+        {item.description}
       </p>
     </div>
   );
 };
 
 const Workshop = () => {
-  return (
-    <section className="w-full bg-[#f5f7fb]">
+  const [isVisible, setIsVisible] = useState(false);
+  const [isSupportVisible, setIsSupportVisible] = useState(false);
+  const sectionRef = useRef(null);
+  const supportSectionRef = useRef(null);
 
-      <div className="p-common p-top p-bottom pt-header xl-screen-padding">
+  // For Workshop Section
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsVisible(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => {
+      if (sectionRef.current) {
+        observer.unobserve(sectionRef.current);
+      }
+    };
+  }, []);
+
+  // For Support Section
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsSupportVisible(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      }
+    );
+
+    if (supportSectionRef.current) {
+      observer.observe(supportSectionRef.current);
+    }
+
+    return () => {
+      if (supportSectionRef.current) {
+        observer.unobserve(supportSectionRef.current);
+      }
+    };
+  }, []);
+
+  return (
+    <section className="w-full bg-[#f5f7fb] overflow-hidden">
+      {/* WORKSHOP SECTION */}
+      <div ref={sectionRef} className="p-common p-top p-bottom pt-header xl-screen-padding">
         <div>
-          <div className="mb-6">
-            <div className="text-small uppercase tracking-[1.5px] text-[#ff7818] font-semibold mb-3"   >
+          {/* HEADER */}
+          <div className={`mb-6 transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+            <div className="text-small uppercase tracking-[1.5px] text-[#ff7818] font-semibold mb-3">
               Part B
             </div>
 
@@ -146,16 +214,20 @@ const Workshop = () => {
             </p>
           </div>
 
+          {/* WORKSHOP CARDS */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {workshops.map((item) => (
-              <WorkshopCard key={item.title} item={item} />
+            {workshops.map((item, index) => (
+              <WorkshopCard key={item.title} item={item} index={index} isVisible={isVisible} />
             ))}
           </div>
         </div>
       </div>
-      <div className="bg-white p-common xl-screen-padding p-bottom">
-        <div >
-          <div className="mb-8 text-center p-common p-top pt-header">
+
+      {/* SUPPORT SECTION */}
+      <div ref={supportSectionRef} className="bg-white p-common xl-screen-padding p-bottom">
+        <div>
+          {/* HEADER */}
+          <div className={`mb-8 text-center p-common p-top pt-header transition-all duration-700 ease-out ${isSupportVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             <div className="mb-1 text-small font-semibold uppercase tracking-[0.15em] text-[#ff7418]">
               After Setup
             </div>
@@ -169,12 +241,13 @@ const Workshop = () => {
               with ongoing training, expert visits and assessments.
             </p>
           </div>
+
+          {/* SUPPORT CARDS */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {supportPrograms.map((item) => (
-              <SupportCard key={item.title} item={item} />
+            {supportPrograms.map((item, index) => (
+              <SupportCard key={item.title} item={item} index={index} isVisible={isSupportVisible} />
             ))}
           </div>
-
         </div>
       </div>
     </section>

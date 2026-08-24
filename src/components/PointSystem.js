@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
     Star,
     Users,
@@ -30,6 +30,158 @@ import robot10 from '../assets/images/robot6.jpg';
 import robot11 from '../assets/images/robot8.jpg';
 
 const PointSystem = () => {
+    const [isVisible, setIsVisible] = useState(false);
+    const [isCoreVisible, setIsCoreVisible] = useState(false);
+    const [isRewardVisible, setIsRewardVisible] = useState(false);
+    const [isKitVisible, setIsKitVisible] = useState(false);
+    const [isGlimpseVisible, setIsGlimpseVisible] = useState(false);
+    
+    const sectionRef = useRef(null);
+    const coreRef = useRef(null);
+    const rewardRef = useRef(null);
+    const kitRef = useRef(null);
+    const glimpseRef = useRef(null);
+
+    // For Point System Section
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        setIsVisible(true);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px",
+            }
+        );
+
+        if (sectionRef.current) {
+            observer.observe(sectionRef.current);
+        }
+
+        return () => {
+            if (sectionRef.current) {
+                observer.unobserve(sectionRef.current);
+            }
+        };
+    }, []);
+
+    // For Core Values Section
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        setIsCoreVisible(true);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px",
+            }
+        );
+
+        if (coreRef.current) {
+            observer.observe(coreRef.current);
+        }
+
+        return () => {
+            if (coreRef.current) {
+                observer.unobserve(coreRef.current);
+            }
+        };
+    }, []);
+
+    // For Reward Section
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        setIsRewardVisible(true);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px",
+            }
+        );
+
+        if (rewardRef.current) {
+            observer.observe(rewardRef.current);
+        }
+
+        return () => {
+            if (rewardRef.current) {
+                observer.unobserve(rewardRef.current);
+            }
+        };
+    }, []);
+
+    // For Kit Section
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        setIsKitVisible(true);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px",
+            }
+        );
+
+        if (kitRef.current) {
+            observer.observe(kitRef.current);
+        }
+
+        return () => {
+            if (kitRef.current) {
+                observer.unobserve(kitRef.current);
+            }
+        };
+    }, []);
+
+    // For Glimpse Section
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        setIsGlimpseVisible(true);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px",
+            }
+        );
+
+        if (glimpseRef.current) {
+            observer.observe(glimpseRef.current);
+        }
+
+        return () => {
+            if (glimpseRef.current) {
+                observer.unobserve(glimpseRef.current);
+            }
+        };
+    }, []);
+
     const categories = [
         {
             title: "Robo Game",
@@ -160,22 +312,21 @@ const PointSystem = () => {
         robot6, robot7, robot8, robot9
     ];
 
-
-
     return (
         <>
-            <section className="w-full p-common xl-screen-padding pt-header p-bottom bg-[#f7f9fd] ">
+            {/* POINT SYSTEM SECTION */}
+            <section ref={sectionRef} className="w-full p-common xl-screen-padding pt-header p-bottom bg-[#f7f9fd] overflow-hidden">
                 <div className="">
-                    <div className="text-center">
+                    <div className={`text-center transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
                         <p className="mb-3 text-small font-semibold uppercase tracking-[1.5px] text-[#ff7518]">
                             SCORING
                         </p>
-                        <h1 className="text-[22px] md:text-[24px] lg:text-[28px] font-bold font-bold leading-none text-[#20263a]">
+                        <h1 className="text-[22px] md:text-[24px] lg:text-[28px] font-bold leading-none text-[#20263a]">
                             Point System
                         </h1>
                     </div>
 
-                    <div className="mt-[21px] flex items-center justify-between flex-wrap gap-3">
+                    <div className={`mt-[21px] flex items-center justify-between flex-wrap gap-3 transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`} style={{ transitionDelay: '0.1s' }}>
                         <div className="flex items-center gap-[8px]">
                             <button className="rounded-full bg-[#ff761b] px-[16px] py-[8px] text-[16px] font-medium text-white">
                                 Junior Category
@@ -196,11 +347,17 @@ const PointSystem = () => {
                             </div>
                         </div>
                     </div>
+
                     <div className="mt-[20px] grid grid-cols-1 gap-[16px] sm:grid-cols-2 lg:grid-cols-4">
                         {categories.map((category, index) => (
                             <div
                                 key={index}
-                                className="overflow-hidden rounded-[16px] border border-[#e1e6ed] bg-white"
+                                className={`
+                                    overflow-hidden rounded-[16px] border border-[#e1e6ed] bg-white
+                                    transition-all duration-500 ease-out
+                                    ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}
+                                `}
+                                style={{ transitionDelay: `${index * 0.08 + 0.2}s` }}
                             >
                                 <div
                                     className="relative px-[14px] pb-[20px] pt-[20px] min-h-[80px]"
@@ -229,18 +386,19 @@ const PointSystem = () => {
                             </div>
                         ))}
                     </div>
-
                 </div>
             </section>
+
             <div className="border-t border-[#e1e6ed]" />
 
-            <section className="w-full bg-white ">
+            {/* CORE VALUES SECTION */}
+            <section ref={coreRef} className="w-full bg-white overflow-hidden">
                 <div className="mx-auto p-common xl-screen-padding pt-header p-bottom">
-                    <div className="text-center">
+                    <div className={`text-center transition-all duration-700 ease-out ${isCoreVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
                         <p className="mb-3 text-small font-semibold uppercase tracking-[1.5px] text-[#ff7518]">
                             IRL CORE VALUES
                         </p>
-                        <h1 className="text-[22px] md:text-[24px] lg:text-[28px] font-bold font-bold leading-none text-[#20263a]">
+                        <h1 className="text-[22px] md:text-[24px] lg:text-[28px] font-bold leading-none text-[#20263a]">
                             Core Values in a Nutshell
                         </h1>
                         <p className="mx-auto mt-2 max-w-[600px] text-body leading-[1.6] text-slate-400">
@@ -256,15 +414,20 @@ const PointSystem = () => {
                             return (
                                 <div
                                     key={index}
-                                    className="flex h-[150px] flex-col items-center rounded-[13px] border border-[#e1e7ef] bg-[#f8faff] px-[18px] py-[25px] text-center transition-all duration-200 hover:-translate-y-[2px] hover:border-[#ff761b] hover:shadow-sm"
+                                    className={`
+                                        flex h-[150px] flex-col items-center rounded-[13px] border border-[#e1e7ef] bg-[#f8faff] px-[18px] py-[25px] text-center transition-all duration-300 hover:-translate-y-[2px] hover:border-[#ff761b] hover:shadow-sm
+                                        transition-all duration-500 ease-out
+                                        ${isCoreVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}
+                                    `}
+                                    style={{ transitionDelay: `${index * 0.06 + 0.15}s` }}
                                 >
-                                    <div className="flex  items-center justify-center rounded-full bg-[#fff2e8]">
+                                    <div className="flex items-center justify-center rounded-full bg-[#fff2e8] p-2">
                                         <Icon size={18} strokeWidth={1.7} className="text-[#ff761b]" />
                                     </div>
                                     <h3 className="mt-[10px] text-[18px] font-bold text-[#202438]">
                                         {value.title}
                                     </h3>
-                                    <p className="mt-[6px]  text-[12px] leading-[16px] text-[#8190a8]">
+                                    <p className="mt-[6px] text-[12px] leading-[16px] text-[#8190a8]">
                                         {value.description}
                                     </p>
                                 </div>
@@ -273,11 +436,12 @@ const PointSystem = () => {
                     </div>
                 </div>
             </section>
-            <section className="w-full bg-white ">
+
+            {/* REWARD SECTION */}
+            <section ref={rewardRef} className="w-full bg-white overflow-hidden">
                 <div className="mx-auto p-common xl-screen-padding p-top p-bottom">
                     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_1.05fr]">
-
-                        <div className="rounded-[10px] bg-[#11254d] p-[20px] text-white">
+                        <div className={`rounded-[10px] bg-[#11254d] p-[20px] text-white transition-all duration-700 ease-out ${isRewardVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-12'}`}>
                             <p className="text-[16px] font-semibold uppercase tracking-[0.7px] text-[#ff761b]">
                                 Rewards & Recognition
                             </p>
@@ -319,7 +483,8 @@ const PointSystem = () => {
                                 </p>
                             </div>
                         </div>
-                        <div>
+
+                        <div className={`transition-all duration-700 ease-out ${isRewardVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-12'}`} style={{ transitionDelay: '0.15s' }}>
                             <p className="text-[14px] font-semibold uppercase tracking-[0.7px] text-[#ff761b]">
                                 FOR 1ST, 2ND & 3RD PLACE
                             </p>
@@ -331,7 +496,12 @@ const PointSystem = () => {
                                 {recognitionCategories.map((category, index) => (
                                     <div
                                         key={index}
-                                        className="min-h-[120px] rounded-[14px] border border-[#dfe5ed] bg-[#f8faff] px-[14px] py-[14px]"
+                                        className={`
+                                            min-h-[120px] rounded-[14px] border border-[#dfe5ed] bg-[#f8faff] px-[14px] py-[14px]
+                                            transition-all duration-500 ease-out
+                                            ${isRewardVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}
+                                        `}
+                                        style={{ transitionDelay: `${index * 0.08 + 0.2}s` }}
                                     >
                                         <div className="flex h-[40px] w-[40px] items-center justify-center rounded-full bg-[#fff1e7]">
                                             <Award size={16} strokeWidth={1.7} className="text-[#ff761b]" />
@@ -358,15 +528,16 @@ const PointSystem = () => {
                                 *Teams that have not won will receive a participation certificate.
                             </p>
                         </div>
-
                     </div>
                 </div>
             </section>
+
             <div className="border-t border-[#e1e6ed]" />
 
-            <section className="w-full bg-[#f7f9fd] ">
+            {/* KIT SECTION */}
+            <section ref={kitRef} className="w-full bg-[#f7f9fd] overflow-hidden">
                 <div className="mx-auto p-common xl-screen-padding pt-header p-bottom">
-                    <div>
+                    <div className={`transition-all duration-700 ease-out ${isKitVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
                         <p className="mb-3 text-small font-semibold uppercase tracking-[1.5px] text-[#ff7518]">
                             POST REGISTRATION
                         </p>
@@ -377,13 +548,19 @@ const PointSystem = () => {
                             For 3 months* post registration — everything you need to compete.
                         </p>
                     </div>
+
                     <div className="mt-[17px] grid grid-cols-1 gap-[12px] sm:grid-cols-2 lg:grid-cols-4">
                         {features.map((feature, index) => {
                             const Icon = feature.icon;
                             return (
                                 <div
                                     key={index}
-                                    className="flex min-h-[80px] items-start gap-[12px] rounded-[12px] border border-[#e1e7ef] bg-white px-[14px] py-[14px]"
+                                    className={`
+                                        flex min-h-[80px] items-start gap-[12px] rounded-[12px] border border-[#e1e7ef] bg-white px-[14px] py-[14px]
+                                        transition-all duration-500 ease-out
+                                        ${isKitVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}
+                                    `}
+                                    style={{ transitionDelay: `${index * 0.08 + 0.15}s` }}
                                 >
                                     <div className="flex h-[50px] w-[50px] shrink-0 items-center justify-center rounded-full bg-[#fff1e7]">
                                         <Icon size={18} strokeWidth={1.8} className="text-[#ff761b]" />
@@ -401,13 +578,12 @@ const PointSystem = () => {
                         })}
                     </div>
 
-                    <div className="mt-[60px]">
-                        <h2 className=" text-[24px] font-bold text-[#202438]">
+                    <div className={`mt-[60px] transition-all duration-700 ease-out ${isKitVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`} style={{ transitionDelay: '0.3s' }}>
+                        <h2 className="text-[24px] font-bold text-[#202438]">
                             IRL Demo Mats
                         </h2>
 
                         <div className="mt-[16px] grid grid-cols-1 gap-[14px] md:grid-cols-2">
-
                             <div className="overflow-hidden rounded-[11px] bg-white border border-[#e1e7ef]">
                                 <div className="flex h-[32px] items-center bg-[#ff761b] px-[14px]">
                                     <span className="text-[14px] font-medium text-white">
@@ -437,23 +613,30 @@ const PointSystem = () => {
                                     />
                                 </div>
                             </div>
-
                         </div>
                     </div>
-
                 </div>
             </section>
-            <section className="w-full bg-[#f7f9fd] ">
-                <div className="mx-auto  p-common xl-screen-padding pt-[20px] p-bottom">
-                    <h2 className=" text-[24px] font-bold text-[#202438]">
-                        Glimpses of IRL
-                    </h2>
+
+            {/* GLIMPSE SECTION */}
+            <section ref={glimpseRef} className="w-full bg-[#f7f9fd] overflow-hidden">
+                <div className="mx-auto p-common xl-screen-padding pt-[20px] p-bottom">
+                    <div className={`transition-all duration-700 ease-out ${isGlimpseVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+                        <h2 className="text-[24px] font-bold text-[#202438]">
+                            Glimpses of IRL
+                        </h2>
+                    </div>
 
                     <div className="mt-[12px] grid grid-cols-2 gap-[8px] sm:grid-cols-4">
                         {glimpseImages.map((image, index) => (
                             <div
                                 key={index}
-                                className="group h-[156px] overflow-hidden rounded-[12px] bg-gray-200"
+                                className={`
+                                    group h-[156px] overflow-hidden rounded-[12px] bg-gray-200
+                                    transition-all duration-500 ease-out
+                                    ${isGlimpseVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}
+                                `}
+                                style={{ transitionDelay: `${index * 0.05 + 0.1}s` }}
                             >
                                 <img
                                     src={image}
@@ -464,7 +647,7 @@ const PointSystem = () => {
                         ))}
                     </div>
 
-                    <div className="mt-[27px]">
+                    <div className={`mt-[27px] transition-all duration-700 ease-out ${isGlimpseVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`} style={{ transitionDelay: '0.4s' }}>
                         <p className="text-center text-[12px] uppercase tracking-[1px] text-[#8793a8]">
                             IRL PARTNERS — PROUD TO COLLABORATE WITH 150+ EDUCATIONAL INSTITUTIONS
                         </p>
@@ -484,7 +667,6 @@ const PointSystem = () => {
                             ))}
                         </div>
                     </div>
-
                 </div>
             </section>
         </>

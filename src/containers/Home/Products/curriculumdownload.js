@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   Download,
   Eye,
@@ -14,6 +14,68 @@ import curriculum3 from '../../../assets/images/Curriculum4.jpg';
 import curriculum4 from '../../../assets/images/curriculum1.jpg';
 
 const CurriculumDownload = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  const [isCardVisible, setIsCardVisible] = useState(false);
+  
+  const sectionRef = useRef(null);
+  const cardSectionRef = useRef(null);
+
+  // For Top Section
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsVisible(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => {
+      if (sectionRef.current) {
+        observer.unobserve(sectionRef.current);
+      }
+    };
+  }, []);
+
+  // For Cards Section
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsCardVisible(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      }
+    );
+
+    if (cardSectionRef.current) {
+      observer.observe(cardSectionRef.current);
+    }
+
+    return () => {
+      if (cardSectionRef.current) {
+        observer.unobserve(cardSectionRef.current);
+      }
+    };
+  }, []);
+
   const stats = [
     {
       value: "8",
@@ -93,10 +155,17 @@ const CurriculumDownload = () => {
   };
 
   return (
-    <div className="App">
-      <section className="p-common xl-screen-padding pt-header p-bottom bg-[#11254d] px-[18px] py-[14px]">
+    <div className="App overflow-hidden">
+      {/* TOP SECTION */}
+      <section ref={sectionRef} className="p-common xl-screen-padding pt-header p-bottom bg-[#11254d] px-[18px] py-[14px]">
         <div className="mx-auto pb-10 flex flex-col md:flex-row min-h-[94px] items-center justify-between gap-4 md:gap-8">
-          <div className="flex-1 text-center md:text-left">
+          <div 
+            className={`
+              flex-1 text-center md:text-left
+              transition-all duration-700 ease-out
+              ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-12'}
+            `}
+          >
             <div className="inline-flex items-center bg-[#ff761b] rounded-full px-[13px] py-[5px] mb-4 mx-auto md:mx-0">
               <span className="text-[14px] text-white">♟</span>
               <span className="text-[14px] md:text-[13px] tracking-[1px] font-medium text-white">
@@ -112,11 +181,25 @@ const CurriculumDownload = () => {
               curriculum alignment, and implementation guides for each kit.
             </p>
           </div>
-          <div className="flex shrink-0 items-center gap-[10px] md:gap-[13px] flex-wrap justify-center w-full md:w-auto">
+          
+          {/* STATS CARDS - Right se aayenge */}
+          <div 
+            className={`
+              flex shrink-0 items-center gap-[10px] md:gap-[13px] flex-wrap justify-center w-full md:w-auto
+              transition-all duration-700 ease-out
+              ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-12'}
+            `}
+            style={{ transitionDelay: '0.15s' }}
+          >
             {stats.map((item, index) => (
               <div
                 key={index}
-                className="flex h-[80px] md:h-[100px] w-[100px] md:w-[150px] flex-col items-center justify-center rounded-[14px] bg-white"
+                className={`
+                  flex h-[80px] md:h-[100px] w-[100px] md:w-[150px] flex-col items-center justify-center rounded-[14px] bg-white
+                  transition-all duration-500 ease-out
+                  ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}
+                `}
+                style={{ transitionDelay: `${index * 0.08 + 0.2}s` }}
               >
                 <span className="text-[18px] md:text-[24px] font-bold leading-[18px] text-[#ff761b]">
                   {item.value}
@@ -129,17 +212,20 @@ const CurriculumDownload = () => {
           </div>
         </div>
       </section>
-      <section className="w-full bg-white p-common xl-screen-padding pt-header p-bottom">
-        <div className="mx-auto space-y-[16px] sm:space-y-[20px]">
 
-          {products.map((product) => (
+      {/* CURRICULUM CARDS - Niche se upar aayenge */}
+      <section ref={cardSectionRef} className="w-full bg-white p-common xl-screen-padding pt-header p-bottom">
+        <div className="mx-auto space-y-[16px] sm:space-y-[20px]">
+          {products.map((product, index) => (
             <div
               key={product.id}
-              className={`flex flex-col sm:flex-row min-h-[220px] overflow-hidden rounded-[12px] border bg-white ${
-                product.featured
-                  ? "border-[#ff761b] border-2"
-                  : "border-[#dfe5ed]"
-              }`}
+              className={`
+                flex flex-col sm:flex-row min-h-[220px] overflow-hidden rounded-[12px] border bg-white
+                ${product.featured ? "border-[#ff761b] border-2" : "border-[#dfe5ed]"}
+                transition-all duration-700 ease-out
+                ${isCardVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}
+              `}
+              style={{ transitionDelay: `${index * 0.12}s` }}
             >
               <div className="w-full sm:w-[200px] h-[160px] sm:h-auto shrink-0 overflow-hidden">
                 <img

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   Trophy,
   BookOpen,
@@ -48,11 +48,44 @@ const ecosystemItems = [
 ];
 
 const Ecosystem = () => {
-  return (
-    <section className="p-common p-top xl-screen-padding p-bottom pt-header relative w-full bg-[#f7f9fc]">
-      <div>
-        <div className="text-center max-w-[700px] mx-auto">
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef(null);
 
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsVisible(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => {
+      if (sectionRef.current) {
+        observer.unobserve(sectionRef.current);
+      }
+    };
+  }, []);
+
+  return (
+    <section 
+      ref={sectionRef}
+      className="p-common p-top xl-screen-padding p-bottom pt-header relative w-full bg-[#f7f9fc] overflow-hidden"
+    >
+      <div>
+        {/* HEADER */}
+        <div className={`text-center max-w-[700px] mx-auto transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
           <p className="text-small uppercase tracking-[1.5px] text-[#ff7818] font-semibold mb-3">
             Our Ecosystem
           </p>
@@ -67,8 +100,9 @@ const Ecosystem = () => {
             structured learning, and hands-on experience to prepare students
             for the future of innovation and technology.
           </p>
-
         </div>
+
+        {/* ECOSYSTEM CARDS */}
         <div className="
           grid
           grid-cols-1
@@ -77,14 +111,13 @@ const Ecosystem = () => {
           gap-[20px]
           mt-[32px]
         ">
-
           {ecosystemItems.map((item, index) => {
             const Icon = item.icon;
 
             return (
               <div
                 key={index}
-                className="
+                className={`
                   bg-white
                   border
                   border-[#e2e7ef]
@@ -96,10 +129,13 @@ const Ecosystem = () => {
                   items-start
                   gap-[14px]
                   transition-all
-                  duration-200
+                  duration-300
                   hover:-translate-y-1
                   hover:shadow-[0_6px_18px_rgba(0,0,0,0.07)]
-                "
+                  transition-all duration-500 ease-out
+                  ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}
+                `}
+                style={{ transitionDelay: `${index * 0.08}s` }}
               >
                 <div className="
                   shrink-0
@@ -119,7 +155,6 @@ const Ecosystem = () => {
                 </div>
 
                 <div className="flex-1">
-
                   <h3 className="text-[18px] md:text-[20px] lg:text-[20px] font-semibold leading-[1.2]">
                     {item.title}
                   </h3>
@@ -127,15 +162,11 @@ const Ecosystem = () => {
                   <p className="text-[15px] md:text-[16px] lg:text-[15px] leading-[1.4] text-[#7b89a4] mt-[8px]">
                     {item.description}
                   </p>
-
                 </div>
-
               </div>
             );
           })}
-
         </div>
-
       </div>
     </section>
   );

@@ -28,7 +28,8 @@ const RobotBanner = ({ onRequestDemo }) => {
       <div className="mx-auto min-h-screen-header flex flex-col pt-[40px]">
         <div className="w-full">
 
-          <div className="text-white">
+          {/* LEFT CONTENT - Left se aayega */}
+          <div className="text-white animate-left">
 
             <div className="inline-flex items-center bg-[#f47c20] rounded-full px-[13px] py-[5px] mb-4">
               <span className="text-small tracking-[1px] font-medium">
@@ -67,8 +68,6 @@ const RobotBanner = ({ onRequestDemo }) => {
             </p>
 
             <div className="flex flex-wrap items-center gap-[15px] mt-[18px]">
-
-          
 
               <button
                 onClick={scrollToIRL}
@@ -121,7 +120,8 @@ const RobotBanner = ({ onRequestDemo }) => {
 
             </div>
 
-            <div className="flex flex-wrap items-start gap-[35px] sm:gap-[50px] mt-[30px]">
+            {/* STATS - Right se aayenge */}
+            <div className="flex flex-wrap items-start gap-[35px] sm:gap-[50px] mt-[30px] animate-right">
 
               <div>
                 <p className="text-[#ff7818] text-[26px] md:text-[26px] lg:text-[30px] font-bold">

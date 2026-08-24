@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   Award,
   Wrench,
@@ -90,12 +90,77 @@ const programs = [
 ];
 
 const Programs = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  const [isFeatureVisible, setIsFeatureVisible] = useState(false);
+  const sectionRef = useRef(null);
+  const featureSectionRef = useRef(null);
+
+  // For Programs Section
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsVisible(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.15,
+        rootMargin: "0px 0px -50px 0px",
+      }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => {
+      if (sectionRef.current) {
+        observer.unobserve(sectionRef.current);
+      }
+    };
+  }, []);
+
+  // For Features Section
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsFeatureVisible(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.15,
+        rootMargin: "0px 0px -50px 0px",
+      }
+    );
+
+    if (featureSectionRef.current) {
+      observer.observe(featureSectionRef.current);
+    }
+
+    return () => {
+      if (featureSectionRef.current) {
+        observer.unobserve(featureSectionRef.current);
+      }
+    };
+  }, []);
+
   return (
     <>
-      <section className="p-common xl-screen-padding p-top p-bottom relative w-full bg-white">
+      {/* PROGRAMS SECTION */}
+      <section
+        ref={sectionRef}
+        className="p-common xl-screen-padding p-top p-bottom relative w-full bg-white overflow-hidden"
+      >
         <div className="mx-auto">
-
-          <div className="text-center">
+          {/* HEADER */}
+          <div className={`text-center transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             <p className="text-small uppercase tracking-[1.5px] text-[#ff7818] font-semibold mb-3">
               What We Teach
             </p>
@@ -110,6 +175,7 @@ const Programs = () => {
             </p>
           </div>
 
+          {/* PROGRAM CARDS */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[13px] mt-8">
             {programs.map((program, index) => {
               const Icon = program.icon;
@@ -127,14 +193,17 @@ const Programs = () => {
                     gap-[18px]
                     shadow-[0_2px_5px_rgba(0,0,0,0.12)]
                     transition-all
-                    duration-200
+                    duration-300
                     hover:-translate-y-1
                     hover:shadow-[0_7px_15px_rgba(0,0,0,0.15)]
                     ${isOrange
                       ? "bg-[#ff7818] text-white"
                       : "bg-[#203f73] text-white"
                     }
+                    transition-all duration-700 ease-out
+                    ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}
                   `}
+                  style={{ transitionDelay: `${index * 0.08}s` }}
                 >
                   <div>
                     <Icon
@@ -158,27 +227,32 @@ const Programs = () => {
         </div>
       </section>
 
-      <section className="p-common xl-screen-padding p-top p-bottom relative w-full bg-white">
+      {/* FEATURES SECTION */}
+      <section
+        ref={featureSectionRef}
+        className="p-common xl-screen-padding p-top p-bottom relative w-full bg-white overflow-hidden"
+      >
         <div className="mx-auto">
-
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-stretch">
             
-            <div className="w-full h-full">
+            {/* IMAGE */}
+            <div className={`w-full h-full transition-all duration-700 ease-out ${isFeatureVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}>
               <img
                 src={educationImage}
                 alt="Students learning robotics"
                 className="w-full h-full object-cover rounded-[9px]"
               />
             </div>
+
             <div className="w-full flex flex-col justify-center">
-              
-              <div className="mb-5">
+              {/* HEADER */}
+              <div className={`mb-5 transition-all duration-700 ease-out ${isFeatureVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
                 <p className="text-small uppercase tracking-[1.4px] text-[#ff7818] font-semibold text-left">
                   Why STEMx
                 </p>
               </div>
 
-              <h2 className="text-[#202238] text-[22px] md:text-[24px] lg:text-[28px] font-bold leading-[1.05]">
+              <h2 className={`text-[#202238] text-[22px] md:text-[24px] lg:text-[28px] font-bold leading-[1.05] transition-all duration-700 ease-out ${isFeatureVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`} style={{ transitionDelay: '0.1s' }}>
                 Education Reimagined
                 <br />
                 <span className="text-[#ff7818]">
@@ -186,12 +260,13 @@ const Programs = () => {
                 </span>
               </h2>
 
-              <p className="text-[#71809c] text-body leading-[1.55] mt-4">
+              <p className={`text-[#71809c] text-body leading-[1.55] mt-4 transition-all duration-700 ease-out ${isFeatureVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`} style={{ transitionDelay: '0.2s' }}>
                 STEMx brings Japanese educational excellence to Indian
                 classrooms, combining cutting-edge technology with thoughtful
                 pedagogy to develop the next generation of innovators.
               </p>
 
+              {/* FEATURES */}
               <div className="mt-4 space-y-[6px]">
                 {features.map((feature, index) => {
                   const Icon = feature.icon;
@@ -199,7 +274,7 @@ const Programs = () => {
                   return (
                     <div
                       key={index}
-                      className="
+                      className={`
                         w-full
                         min-h-[50px]
                         bg-[#f7f9fc]
@@ -210,7 +285,10 @@ const Programs = () => {
                         flex
                         items-center
                         gap-[12px]
-                      "
+                        transition-all duration-500 ease-out
+                        ${isFeatureVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}
+                      `}
+                      style={{ transitionDelay: `${index * 0.1 + 0.3}s` }}
                     >
                       <div className="
                         w-[35px]
@@ -220,8 +298,7 @@ const Programs = () => {
                         flex
                         items-center
                         justify-center
-                                                rounded-[10px]
-
+                        rounded-[10px]
                       ">
                         <Icon
                           size={20}
@@ -243,7 +320,6 @@ const Programs = () => {
                   );
                 })}
               </div>
-
             </div>
           </div>
         </div>

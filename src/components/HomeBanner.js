@@ -19,7 +19,8 @@ const HomeBanner = ({ onRequestDemo }) => {
       <div className="mx-auto min-h-screen-header flex flex-col pt-[40px]">   
         <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-[55px] items-center">
 
-          <div className="text-white">
+          {/* LEFT CONTENT - Left se aayega */}
+          <div className="text-white animate-left">
             <div className="inline-flex items-center bg-[#102650] rounded-full px-[13px] py-[5px] mb-4">
               <span className="text-small tracking-[1px] font-medium">
                 Made in Japan, for India
@@ -85,13 +86,14 @@ const HomeBanner = ({ onRequestDemo }) => {
             </div>
           </div>
 
-          <div className="relative flex justify-center lg:justify-end">
+          {/* RIGHT CONTENT - Right se aayega */}
+          <div className="relative flex justify-center lg:justify-end animate-right">
             <div className="relative w-full max-w-[440px]">
               <div className="overflow-hidden rounded-[10px] shadow-[0_18px_35px_rgba(0,0,0,0.18)]">
                 <img
                   src={heroImage}
                   alt="Students learning robotics"
-                  className="w-full h-[350px] md:h-[350px] lg:h-[350px] object-cover" // ← Increased height
+                  className="w-full h-[350px] md:h-[350px] lg:h-[350px] object-cover"
                 />
               </div>
 

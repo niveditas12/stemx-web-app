@@ -34,7 +34,8 @@ const PartnerBanner = () => {
       <div className="mx-auto min-h-screen-header flex flex-col pt-[40px]">      
         <div className="w-full grid grid-cols-1 lg:grid-cols-[1fr_390px] gap-12 lg:gap-16 items-center">
 
-          <div className="text-white">
+          {/* LEFT CONTENT - Left se aayega */}
+          <div className="text-white animate-left">
             <div className="inline-flex items-center gap-2 rounded-full bg-[#ff7618] px-3 py-1 text-small font-semibold tracking-wide text-white">
               <span className="text-small">✦</span>
               CHANNEL PARTNER PROGRAM
@@ -92,12 +93,14 @@ const PartnerBanner = () => {
             </div>
           </div>
 
+          {/* RIGHT CONTENT (Card) - Right se aayega */}
           <aside
             className="
               w-full max-w-[420px]
               justify-self-center rounded-xl
               bg-white p-10 text-[#10234b]
               shadow-xl lg:justify-self-end
+              animate-right
             "
           >
             <p className="text-body font-semibold uppercase tracking-[0.16em] text-slate-400">

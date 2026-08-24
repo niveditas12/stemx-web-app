@@ -19,7 +19,8 @@ const ProgramBanner = ({ onRequestDemo }) => {
       <div className="mx-auto min-h-screen-header flex flex-col pt-[40px]">
         <div className="w-full">
 
-          <div className="text-white">
+          {/* LEFT CONTENT - Left se aayega */}
+          <div className="text-white animate-left">
 
             <div className="inline-flex items-center bg-[#f47c20] rounded-full px-[13px] py-[5px] mb-4">
               <span className="text-small tracking-[1px] font-medium">
@@ -111,33 +112,42 @@ const ProgramBanner = ({ onRequestDemo }) => {
 
             </div>
 
-            <div className="flex flex-wrap items-start gap-[35px] sm:gap-[50px] mt-[30px]">
+            {/* STATS - Right se aayenge */}
+            <div className="flex flex-wrap items-start gap-[35px] sm:gap-[50px] mt-[30px] animate-right">
 
               <div>
-                <p className="text-[#ff7818] text-[26px] md:text-[26px] lg:text-[30px] font-bold">                  1.2 Lakh+
+                <p className="text-[#ff7818] text-[26px] md:text-[26px] lg:text-[30px] font-bold">
+                  1.2 Lakh+
                 </p>
-                <p className="text-white/75 text-small mt-[3px]">                  Happy Children
+                <p className="text-white/75 text-small mt-[3px]">
+                  Happy Children
                 </p>
               </div>
 
               <div>
-                <p className="text-[#ff7818] text-[26px] md:text-[26px] lg:text-[30px] font-bold">                  120+
+                <p className="text-[#ff7818] text-[26px] md:text-[26px] lg:text-[30px] font-bold">
+                  120+
                 </p>
-                <p className="text-white/75 text-small mt-[3px]">                  Mentors
-                </p>
-              </div>
-
-              <div>
-                <p className="text-[#ff7818] text-[26px] md:text-[26px] lg:text-[30px] font-bold">                  240+
-                </p>
-                <p className="text-white/75 text-small mt-[3px]">                  Schools
+                <p className="text-white/75 text-small mt-[3px]">
+                  Mentors
                 </p>
               </div>
 
               <div>
-                <p className="text-[#ff7818] text-[26px] md:text-[26px] lg:text-[30px] font-bold">                  7+ Cities
+                <p className="text-[#ff7818] text-[26px] md:text-[26px] lg:text-[30px] font-bold">
+                  240+
                 </p>
-                <p className="text-white/75 text-small mt-[3px]">                  Across India
+                <p className="text-white/75 text-small mt-[3px]">
+                  Schools
+                </p>
+              </div>
+
+              <div>
+                <p className="text-[#ff7818] text-[26px] md:text-[26px] lg:text-[30px] font-bold">
+                  7+ Cities
+                </p>
+                <p className="text-white/75 text-small mt-[3px]">
+                  Across India
                 </p>
               </div>
 

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   ClipboardList,
   BookOpen,
@@ -35,6 +35,36 @@ const programs = [
 ];
 
 const RequestDemo = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsVisible(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => {
+      if (sectionRef.current) {
+        observer.unobserve(sectionRef.current);
+      }
+    };
+  }, []);
+
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
@@ -106,17 +136,26 @@ const RequestDemo = () => {
   };
 
   return (
-    <section id="request-demo-section" className="p-common xl-screen-padding p-top p-bottom relative w-full bg-[#f7f9fc]">
+    <section 
+      id="request-demo-section" 
+      ref={sectionRef}
+      className="p-common xl-screen-padding p-top p-bottom relative w-full bg-[#f7f9fc] overflow-hidden"
+    >
       <div className="mx-auto">
 
         <div className="grid grid-cols-1 lg:grid-cols-[0.75fr_1.25fr] gap-8 lg:gap-12">
+          
+          {/* LEFT CONTENT - Left se aayega */}
           <div className="pt-1">
+            {/* Badge */}
+            <div className={`transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-12'}`}>
+              <p className="text-small uppercase tracking-[1.4px] text-[#ff7818] font-semibold">
+                Get Started
+              </p>
+            </div>
 
-            <p className="text-small uppercase tracking-[1.4px] text-[#ff7818] font-semibold">
-              Get Started
-            </p>
-
-            <h2 className="text-[#202238] text-[22px] md:text-[24px] lg:text-[28px] font-bold leading-[1.15] mt-[5px]">
+            {/* Title */}
+            <h2 className={`text-[#202238] text-[22px] md:text-[24px] lg:text-[28px] font-bold leading-[1.15] mt-[5px] transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-12'}`} style={{ transitionDelay: '0.1s' }}>
               Request Your{" "}
               <span className="text-[#203f73]">
                 Free
@@ -127,21 +166,27 @@ const RequestDemo = () => {
               </span>
             </h2>
 
-            <p className="text-[#71809c] text-body leading-[1.55] mt-4">
+            {/* Description */}
+            <p className={`text-[#71809c] text-body leading-[1.55] mt-4 transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-12'}`} style={{ transitionDelay: '0.2s' }}>
               See how STEMx transforms your school with a personalised demo.
               Our experts will walk you through the curriculum, hardware,
               and implementation plan.
             </p>
 
+            {/* Benefits */}
             <div className="mt-7 space-y-[20px]">
-
               {benefits.map((item, index) => {
                 const Icon = item.icon;
 
                 return (
                   <div
                     key={index}
-                    className="flex items-start gap-[20px] pt-[10px] first:pt-0"
+                    className={`
+                      flex items-start gap-[20px] pt-[10px] first:pt-0
+                      transition-all duration-500 ease-out
+                      ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-12'}
+                    `}
+                    style={{ transitionDelay: `${index * 0.1 + 0.3}s` }}
                   >
                     <div className="
                       w-[45px]
@@ -172,19 +217,25 @@ const RequestDemo = () => {
                   </div>
                 );
               })}
-
             </div>
           </div>
-          <form onSubmit={handleSubmit} className="
-            bg-white
-            border border-[#e0e5ed]
-            rounded-[14px]
-            px-[24px]
-            md:px-[28px]
-            py-[24px]
-            shadow-[0_2px_8px_rgba(30,50,80,0.03)]
-          ">
 
+          {/* RIGHT CONTENT - FORM - Right se aayega */}
+          <form 
+            onSubmit={handleSubmit} 
+            className={`
+              bg-white
+              border border-[#e0e5ed]
+              rounded-[14px]
+              px-[24px]
+              md:px-[28px]
+              py-[24px]
+              shadow-[0_2px_8px_rgba(30,50,80,0.03)]
+              transition-all duration-700 ease-out
+              ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-12'}
+            `}
+            style={{ transitionDelay: '0.15s' }}
+          >
             <h3 className="text-[#202238] text-[18px] md:text-[20px] font-semibold">
               Submit Demo Request
             </h3>

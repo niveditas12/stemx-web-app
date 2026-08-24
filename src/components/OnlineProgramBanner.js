@@ -41,7 +41,9 @@ const OnlineProgramBanner = () => {
 
       <div className="mx-auto min-h-screen-header flex flex-col pt-[40px]">
         <div className="w-full grid grid-cols-1 lg:grid-cols-10 gap-8 lg:gap-12 items-center">
-          <div className="lg:col-span-7 text-white space-y-5">
+          
+          {/* LEFT CONTENT - Left se aayega */}
+          <div className="lg:col-span-7 text-white space-y-5 animate-left">
 
             <div className="inline-flex items-center bg-[#f47c20] rounded-full px-[13px] py-[5px]">
               <span className="text-small tracking-[1px] font-medium">
@@ -73,15 +75,17 @@ const OnlineProgramBanner = () => {
               Fully hands-on, personalized 1-on-1 sessions designed to spark creativity and
               skills in Coding, Virtual LEGO Robotics, Robotics with Hardware kits, 3D
               Design, AI, Programming, App Development, Animation, Storytelling, Graphic
-              Design and Virtual Electronics.            </p>
+              Design and Virtual Electronics.
+            </p>
             <div className="flex max-w-2xl flex-wrap gap-1.5">
               {tags.map((tag, index) => (
                 <span
                   key={tag}
-                  className={`rounded-full border px-2.5 py-1 text-small font-medium ${index < 6
-                    ? "border-orange-300/70 bg-white text-orange-500"
-                    : "border-orange-300/50 bg-white text-orange-500"
-                    }`}
+                  className={`rounded-full border px-2.5 py-1 text-small font-medium ${
+                    index < 6
+                      ? "border-orange-300/70 bg-white text-orange-500"
+                      : "border-orange-300/50 bg-white text-orange-500"
+                  }`}
                 >
                   {tag}
                 </span>
@@ -103,7 +107,8 @@ const OnlineProgramBanner = () => {
 
           </div>
 
-          <div className="lg:col-span-3 w-full flex items-center">
+          {/* RIGHT CONTENT (Stats Cards) - Right se aayega */}
+          <div className="lg:col-span-3 w-full flex items-center animate-right">
             <div className="w-full grid grid-cols-2 gap-2">
 
               <div className="flex h-[100px] w-[150px] flex-col items-center justify-center rounded-3xl bg-white text-center shadow-lg transition-all duration-200 hover:-translate-y-1 hover:shadow-xl">
@@ -149,7 +154,8 @@ const OnlineProgramBanner = () => {
                 <div>
                   <p className="text-body font-bold">STEM.org Certified</p>
                   <p className="mt-0.5 text-small text-orange-100">
-                    Internationally approved e-certification                  </p>
+                    Internationally approved e-certification
+                  </p>
                 </div>
               </div>
 

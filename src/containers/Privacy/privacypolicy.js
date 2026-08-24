@@ -1,6 +1,5 @@
-import React, { useRef } from "react";
-
-import { Shield } from "lucide-react"; 
+import React, { useRef, useEffect, useState } from "react";
+import { Shield } from "lucide-react";
 
 const navItems = [
   "1. Introduction",
@@ -107,6 +106,14 @@ function InfoBox({ title, children }) {
 }
 
 const PrivacyPolicy = () => {
+  const [isHeroVisible, setIsHeroVisible] = useState(false);
+  const [isSidebarVisible, setIsSidebarVisible] = useState(false);
+  const [isSectionsVisible, setIsSectionsVisible] = useState(false);
+  
+  const heroRef = useRef(null);
+  const sidebarRef = useRef(null);
+  const sectionsRef = useRef(null);
+
   const sectionRefs = {
     introduction: useRef(null),
     children: useRef(null),
@@ -137,13 +144,103 @@ const PrivacyPolicy = () => {
     }
   };
 
-  return (
-    <div className="App">
+  // Hero Section Observer
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsHeroVisible(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      }
+    );
 
-      <section className="relative w-full bg-[#10234b] overflow-hidden min-h-[120vh] md:min-h-[120vh] lg:min-h-[120vh]">        {/* Hero/Header Section */}
-        <div className="p-common pt-header pb-20 mx-auto">
+    if (heroRef.current) {
+      observer.observe(heroRef.current);
+    }
+
+    return () => {
+      if (heroRef.current) {
+        observer.unobserve(heroRef.current);
+      }
+    };
+  }, []);
+
+  // Sidebar Observer
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsSidebarVisible(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      }
+    );
+
+    if (sidebarRef.current) {
+      observer.observe(sidebarRef.current);
+    }
+
+    return () => {
+      if (sidebarRef.current) {
+        observer.unobserve(sidebarRef.current);
+      }
+    };
+  }, []);
+
+  // Sections Observer
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsSectionsVisible(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      }
+    );
+
+    if (sectionsRef.current) {
+      observer.observe(sectionsRef.current);
+    }
+
+    return () => {
+      if (sectionsRef.current) {
+        observer.unobserve(sectionsRef.current);
+      }
+    };
+  }, []);
+
+  return (
+    <div className="App overflow-hidden">
+      <section className="relative w-full bg-[#10234b] overflow-hidden min-h-[120vh] md:min-h-[120vh] lg:min-h-[120vh]">
+        {/* Hero/Header Section */}
+        <div ref={heroRef} className="p-common pt-header pb-20 mx-auto">
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-            <div>
+            {/* LEFT CONTENT - Left se aayega */}
+            <div 
+              className={`
+                transition-all duration-700 ease-out
+                ${isHeroVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-12'}
+              `}
+            >
               <div className="mb-3 inline-flex items-center gap-1.5 rounded-md bg-[#ff941f] px-2.5 py-2 text-small font-bold uppercase tracking-wide text-white shadow-sm">
                 <Shield size={14} className="text-white" />
                 BUDDYx App Policy
@@ -151,15 +248,23 @@ const PrivacyPolicy = () => {
 
               <h1 className="text-[22px] md:text-[24px] lg:text-[28px] font-bold leading-tight tracking-tight text-white">
                 Privacy Policy for BUDDYx
-
               </h1>
 
               <p className="mt-3 mb-8 max-w-[600px] text-body leading-[1.7] text-slate-200">
                 We are committed to protecting student privacy and being transparent
-                about data handling in our educational coding app.              </p>
+                about data handling in our educational coding app.
+              </p>
             </div>
 
-            <div className="flex h-[100px] w-[150px] flex-col items-center justify-center rounded-[14px] bg-white shadow-md shrink-0 px-3 py-3">
+            {/* RIGHT CONTENT (Date Card) - Right se aayega */}
+            <div 
+              className={`
+                flex h-[100px] w-[150px] flex-col items-center justify-center rounded-[14px] bg-white shadow-md shrink-0 px-3 py-3
+                transition-all duration-700 ease-out
+                ${isHeroVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-12'}
+              `}
+              style={{ transitionDelay: '0.15s' }}
+            >
               <svg
                 width="16"
                 height="16"
@@ -184,7 +289,8 @@ const PrivacyPolicy = () => {
           </div>
         </div>
 
-        <nav className=" border-slate-200 bg-[#f8fafc]">
+        {/* NAVIGATION - No animation */}
+        <nav className="border-slate-200 bg-[#f8fafc]">
           <div className="p-common mx-auto flex flex-wrap items-center gap-2 py-3">
             <span className="mr-2 mt-14 whitespace-nowrap text-small font-medium uppercase tracking-wider text-slate-400">
               Quick Navigation
@@ -199,10 +305,11 @@ const PrivacyPolicy = () => {
                     const sectionName = item.replace(/^\d+\.\s*/, "");
                     scrollToSection(sectionName);
                   }}
-                  className={`rounded-full px-4 py-2 text-small font-medium transition-colors ${index === 0
-                    ? "bg-[#173568] text-white"
-                    : "bg-[#173568] text-white hover:bg-[#24477f]"
-                    }`}
+                  className={`rounded-full px-4 py-2 text-small font-medium transition-colors ${
+                    index === 0
+                      ? "bg-[#173568] text-white"
+                      : "bg-[#173568] text-white hover:bg-[#24477f]"
+                  }`}
                 >
                   {item}
                 </button>
@@ -211,9 +318,18 @@ const PrivacyPolicy = () => {
           </div>
         </nav>
 
+        {/* MAIN CONTENT */}
         <div className="bg-[#f8fafc]">
           <div className="grid grid-cols-10 gap-6 p-common py-6">
-            <aside className="col-span-3 sticky top-2 h-fit rounded-2xl border border-slate-200 bg-[#f7f9fc] p-4">
+            {/* SIDEBAR - Left se aayega */}
+            <aside 
+              ref={sidebarRef}
+              className={`
+                col-span-3 sticky top-2 h-fit rounded-2xl border border-slate-200 bg-[#f7f9fc] p-4
+                transition-all duration-700 ease-out
+                ${isSidebarVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-12'}
+              `}
+            >
               <div className="px-2 pb-2 text-small font-medium uppercase tracking-[0.08em] text-slate-400">
                 Sections
               </div>
@@ -223,16 +339,18 @@ const PrivacyPolicy = () => {
                   <button
                     key={section}
                     onClick={() => scrollToSection(section)}
-                    className={`flex h-[32px] w-full items-center gap-2 rounded-lg px-3 text-[12px] transition-colors hover:bg-[#214578]/10 ${index === 0
-                      ? "bg-[#214578] font-medium text-white hover:bg-[#214578]"
-                      : "text-slate-500 hover:text-slate-700"
-                      }`}
+                    className={`flex h-[32px] w-full items-center gap-2 rounded-lg px-3 text-[12px] transition-colors hover:bg-[#214578]/10 ${
+                      index === 0
+                        ? "bg-[#214578] font-medium text-white hover:bg-[#214578]"
+                        : "text-slate-500 hover:text-slate-700"
+                    }`}
                   >
                     <span
-                      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] ${index === 0
-                        ? "bg-orange-500 text-white"
-                        : "text-slate-400"
-                        }`}
+                      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] ${
+                        index === 0
+                          ? "bg-orange-500 text-white"
+                          : "text-slate-400"
+                      }`}
                     >
                       {index + 1}
                     </span>
@@ -272,10 +390,19 @@ const PrivacyPolicy = () => {
               </div>
             </aside>
 
-            <main className="col-span-7 min-w-0 pb-10">
+            {/* MAIN CONTENT SECTIONS - Right se aayenge with stagger */}
+            <main 
+              ref={sectionsRef}
+              className="col-span-7 min-w-0 pb-10"
+            >
               <section
                 ref={sectionRefs.introduction}
-                className="mb-5 rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.02)] scroll-mt-20"
+                className={`
+                  mb-5 rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.02)] scroll-mt-20
+                  transition-all duration-500 ease-out
+                  ${isSectionsVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-12'}
+                `}
+                style={{ transitionDelay: "0.05s" }}
               >
                 <div className="flex gap-2.5">
                   <SectionIcon type="file" />
@@ -287,14 +414,19 @@ const PrivacyPolicy = () => {
                       At StemX India, we are committed to protecting the privacy of our users, especially students and children. This Privacy
                       Policy explains how we handle information in the BUDDYx mobile application, which is designed as a block-based
                       coding companion for the PraniX Core microcontroller.
-
                     </p>
                   </div>
                 </div>
               </section>
+
               <section
                 ref={sectionRefs.children}
-                className="mb-5 rounded-2xl border border-slate-200 bg-white p-4 scroll-mt-20"
+                className={`
+                  mb-5 rounded-2xl border border-slate-200 bg-white p-4 scroll-mt-20
+                  transition-all duration-500 ease-out
+                  ${isSectionsVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-12'}
+                `}
+                style={{ transitionDelay: "0.1s" }}
               >
                 <div className="flex gap-2.5">
                   <SectionIcon type="shield" />
@@ -304,7 +436,6 @@ const PrivacyPolicy = () => {
                     </h2>
                     <p className="mt-3 text-small text-slate-500">
                       BUDDYx is designed for students in Grades 1–10.
-
                     </p>
                     <div className="mt-3">
                       <InfoBox title="No Personal Information">
@@ -320,7 +451,12 @@ const PrivacyPolicy = () => {
 
               <section
                 ref={sectionRefs.permissions}
-                className="mb-5 rounded-2xl border border-slate-200 bg-white p-4 scroll-mt-20"
+                className={`
+                  mb-5 rounded-2xl border border-slate-200 bg-white p-4 scroll-mt-20
+                  transition-all duration-500 ease-out
+                  ${isSectionsVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-12'}
+                `}
+                style={{ transitionDelay: "0.15s" }}
               >
                 <div className="flex gap-2.5">
                   <SectionIcon type="lock" />
@@ -340,7 +476,8 @@ const PrivacyPolicy = () => {
                         Location data is processed temporarily in real time for hardware discovery purposes only. This data is never stored on our servers or shared with third parties.
                       </InfoBox>
                       <InfoBox title="Device Information">
-                        We may access limited, non-identifiable device information (such as operating system version) to ensure the coding blocks render correctly on your device.                      </InfoBox>
+                        We may access limited, non-identifiable device information (such as operating system version) to ensure the coding blocks render correctly on your device.
+                      </InfoBox>
                     </div>
                   </div>
                 </div>
@@ -348,7 +485,12 @@ const PrivacyPolicy = () => {
 
               <section
                 ref={sectionRefs.sharing}
-                className="mb-5 rounded-2xl border border-slate-200 bg-white p-4 scroll-mt-20"
+                className={`
+                  mb-5 rounded-2xl border border-slate-200 bg-white p-4 scroll-mt-20
+                  transition-all duration-500 ease-out
+                  ${isSectionsVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-12'}
+                `}
+                style={{ transitionDelay: "0.2s" }}
               >
                 <div className="flex gap-2.5">
                   <SectionIcon type="file" />
@@ -358,16 +500,24 @@ const PrivacyPolicy = () => {
                     </h2>
                     <div className="mt-3">
                       <InfoBox title="No Advertising">
-                        BUDDYx contains no advertisements and does not use data for behavioral advertising.                      </InfoBox>
+                        BUDDYx contains no advertisements and does not use data for behavioral advertising.
+                      </InfoBox>
                       <InfoBox title="No Third-Party Analytics">
-                        We do not share user data with third-party analytics or marketing services.                      </InfoBox>
+                        We do not share user data with third-party analytics or marketing services.
+                      </InfoBox>
                     </div>
                   </div>
                 </div>
               </section>
+
               <section
                 ref={sectionRefs.security}
-                className="mb-5 rounded-2xl border border-slate-200 bg-white p-4 scroll-mt-20"
+                className={`
+                  mb-5 rounded-2xl border border-slate-200 bg-white p-4 scroll-mt-20
+                  transition-all duration-500 ease-out
+                  ${isSectionsVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-12'}
+                `}
+                style={{ transitionDelay: "0.25s" }}
               >
                 <div className="flex gap-2.5">
                   <SectionIcon type="lock" />
@@ -384,7 +534,12 @@ const PrivacyPolicy = () => {
 
               <section
                 ref={sectionRefs.parental}
-                className="mb-5 rounded-2xl border border-slate-200 bg-white p-4 scroll-mt-20"
+                className={`
+                  mb-5 rounded-2xl border border-slate-200 bg-white p-4 scroll-mt-20
+                  transition-all duration-500 ease-out
+                  ${isSectionsVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-12'}
+                `}
+                style={{ transitionDelay: "0.3s" }}
               >
                 <div className="flex gap-2.5">
                   <SectionIcon type="shield" />
@@ -398,9 +553,15 @@ const PrivacyPolicy = () => {
                   </div>
                 </div>
               </section>
+
               <section
                 ref={sectionRefs.contact}
-                className="mb-5 rounded-2xl border border-slate-200 bg-white p-4 scroll-mt-20"
+                className={`
+                  mb-5 rounded-2xl border border-slate-200 bg-white p-4 scroll-mt-20
+                  transition-all duration-500 ease-out
+                  ${isSectionsVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-12'}
+                `}
+                style={{ transitionDelay: "0.35s" }}
               >
                 <div className="flex gap-2.5">
                   <SectionIcon type="file" />
@@ -429,8 +590,6 @@ const PrivacyPolicy = () => {
           </div>
         </div>
       </section>
-
-
     </div>
   );
 };

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Check } from "lucide-react";
 
 const deliverables = [
@@ -27,11 +27,45 @@ const reasons = [
 ];
 
 const WhyStemx = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsVisible(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => {
+      if (sectionRef.current) {
+        observer.unobserve(sectionRef.current);
+      }
+    };
+  }, []);
+
   return (
-    <section className="p-common xl-screen-padding  p-top p-bottom pt-header relative w-full bg-[#10254d]">
-      <div className=" grid grid-cols-1 gap-10 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-14">
+    <section 
+      ref={sectionRef}
+      className="p-common xl-screen-padding p-top p-bottom pt-header relative w-full bg-[#10254d] overflow-hidden"
+    >
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-14">
         
-        <div>
+        {/* LEFT CONTENT - Left se aayega */}
+        <div className={`transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-12'}`}>
           <p className="mb-3 text-small font-semibold uppercase tracking-[0.16em] text-[#ff7a18]">
             Why STEMx?
           </p>
@@ -52,19 +86,19 @@ const WhyStemx = () => {
             </h3>
 
             <div className="space-y-2.5">
-              {reasons.map((reason) => (
+              {reasons.map((reason, index) => (
                 <div
                   key={reason}
-                  className="flex items-center gap-2.5 text-small text-[#d4dceb]"
+                  className={`
+                    flex items-center gap-2.5 text-small text-[#d4dceb]
+                    transition-all duration-500 ease-out
+                    ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-12'}
+                  `}
+                  style={{ transitionDelay: `${index * 0.06 + 0.15}s` }}
                 >
                   <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#ff7418]">
-                    <Check
-                      size={9}
-                      strokeWidth={3}
-                      className="text-white"
-                    />
+                    <Check size={9} strokeWidth={3} className="text-white" />
                   </span>
-
                   <span>{reason}</span>
                 </div>
               ))}
@@ -72,7 +106,7 @@ const WhyStemx = () => {
           </div>
 
           <button
-            className="
+            className={`
               mt-8
               rounded-[6px]
               bg-[#ff7418]
@@ -84,15 +118,27 @@ const WhyStemx = () => {
               transition
               hover:bg-[#ff852f]
               hover:shadow-[0_5px_20px_rgba(255,116,24,0.25)]
-            "
+              transition-all duration-700 ease-out
+              ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-12'}
+            `}
+            style={{ transitionDelay: '0.3s' }}
           >
             Join 240+ Leading Schools
           </button>
         </div>
 
-        <div className="grid grid-cols-2 gap-4">
+        {/* RIGHT CONTENT - Right se aayega */}
+        <div className={`grid grid-cols-2 gap-4 transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-12'}`} style={{ transitionDelay: '0.1s' }}>
           
-          <div className="min-h-[170px] rounded-[12px] bg-[#214477] p-4">
+          {/* What We Deliver Card */}
+          <div 
+            className={`
+              min-h-[170px] rounded-[12px] bg-[#214477] p-4
+              transition-all duration-500 ease-out
+              ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}
+            `}
+            style={{ transitionDelay: '0.2s' }}
+          >
             <h3 className="text-body font-bold text-white">
               What We Deliver
             </h3>
@@ -110,7 +156,15 @@ const WhyStemx = () => {
             </ul>
           </div>
 
-          <div className="min-h-[170px] rounded-[12px] bg-white p-4">
+          {/* Student Benefits Card */}
+          <div 
+            className={`
+              min-h-[170px] rounded-[12px] bg-white p-4
+              transition-all duration-500 ease-out
+              ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}
+            `}
+            style={{ transitionDelay: '0.28s' }}
+          >
             <h3 className="text-body font-bold text-[#17223b]">
               Student Benefits
             </h3>
@@ -128,21 +182,35 @@ const WhyStemx = () => {
             </ul>
           </div>
 
-          <div className="flex h-[80px] flex-col items-center justify-center rounded-[12px] bg-[#ff7418] text-center">
+          {/* 240+ Schools Card */}
+          <div 
+            className={`
+              flex h-[80px] flex-col items-center justify-center rounded-[12px] bg-[#ff7418] text-center
+              transition-all duration-500 ease-out
+              ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}
+            `}
+            style={{ transitionDelay: '0.36s' }}
+          >
             <div className="text-[32px] font-bold leading-none text-white">
               240+
             </div>
-
             <div className="mt-1 text-small text-white">
               Schools Nationwide
             </div>
           </div>
 
-          <div className="flex h-[80px] flex-col items-center justify-center rounded-[12px] bg-[#109d92] text-center">
+          {/* 7+ Cities Card */}
+          <div 
+            className={`
+              flex h-[80px] flex-col items-center justify-center rounded-[12px] bg-[#109d92] text-center
+              transition-all duration-500 ease-out
+              ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}
+            `}
+            style={{ transitionDelay: '0.44s' }}
+          >
             <div className="text-[32px] font-bold leading-none text-white">
               7+
             </div>
-
             <div className="mt-1 text-small text-white">
               Cities Across India
             </div>

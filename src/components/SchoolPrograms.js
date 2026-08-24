@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   Bot,
   BrainCircuit,
@@ -78,7 +78,7 @@ const programs = [
       "Our dedicated team supports in the lab execution. We also help schools by using our data-driven process to easily review and document their progress periodically.",
     tag: "Data-driven process to review and document progress periodically.",
   },
-    {
+  {
     title: "Atal Tinkering Lab",
     icon: PenTool,
     color: "#173d73",
@@ -88,7 +88,7 @@ const programs = [
       "One Stop Solution for ATL Setup. End to end execution of Atal Tinkering Labs with various STEM-DIY Kits, Products & Methodologies. Tranche 1, 2, 3 & 4 available.",
     tag: "STEM-DIY Kits, Products & Methodologies. Tranche 1, 2, 3 & 4 available.",
   },
-    {
+  {
     title: "Atal Tinkering Lab",
     icon: PenTool,
     color: "#173d73",
@@ -100,11 +100,18 @@ const programs = [
   },
 ];
 
-const ProgramCard = ({ program }) => {
+const ProgramCard = ({ program, index, isVisible }) => {
   const Icon = program.icon;
 
   return (
-    <article className="group overflow-hidden rounded-[15px] border border-slate-200 bg-white shadow-[0_1px_5px_rgba(15,23,42,0.04)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_6px_18px_rgba(0,0,0,0.07)]">
+    <article 
+      className={`
+        group overflow-hidden rounded-[15px] border border-slate-200 bg-white shadow-[0_1px_5px_rgba(15,23,42,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_6px_18px_rgba(0,0,0,0.07)]
+        transition-all duration-700 ease-out
+        ${isVisible ? 'opacity-100' : 'opacity-0'}
+      `}
+      style={{ transitionDelay: `${index * 0.08}s` }}
+    >
       <div
         className="flex h-[40px] items-center justify-between px-4 text-white"
         style={{ backgroundColor: program.color }}
@@ -122,8 +129,16 @@ const ProgramCard = ({ program }) => {
       </div>
 
       <div className="flex h-[160px]">
-        <div className="flex min-w-0 flex-1 flex-col px-4 py-3.5">
-          <div className="mb-2 text-small font-medium uppercase tracking-wide text-slate-400 ">
+        {/* LEFT CONTENT - Text - Left se aayega */}
+        <div 
+          className={`
+            flex min-w-0 flex-1 flex-col px-4 py-3.5
+            transition-all duration-700 ease-out
+            ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-12'}
+          `}
+          style={{ transitionDelay: `${index * 0.08 + 0.05}s` }}
+        >
+          <div className="mb-2 text-small font-medium uppercase tracking-wide text-slate-400">
             Integrated Curriculum Programme
           </div>
 
@@ -140,7 +155,15 @@ const ProgramCard = ({ program }) => {
           </div>
         </div>
 
-        <div className="relative h-full w-[120px] shrink-0 overflow-hidden">
+        {/* RIGHT CONTENT - Image - Right se aayega */}
+        <div 
+          className={`
+            relative h-full w-[120px] shrink-0 overflow-hidden
+            transition-all duration-700 ease-out
+            ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-12'}
+          `}
+          style={{ transitionDelay: `${index * 0.08 + 0.1}s` }}
+        >
           <img
             src={program.image}
             alt={program.title}
@@ -155,10 +178,44 @@ const ProgramCard = ({ program }) => {
 };
 
 const SchoolPrograms = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsVisible(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => {
+      if (sectionRef.current) {
+        observer.unobserve(sectionRef.current);
+      }
+    };
+  }, []);
+
   return (
-    <section className="p-common xl-screen-padding p-top p-bottom pt-header relative w-full bg-[#f5f7fb]">
+    <section 
+      ref={sectionRef}
+      className="p-common xl-screen-padding p-top p-bottom pt-header relative w-full bg-[#f5f7fb] overflow-hidden"
+    >
       <div>
-        <header className="mb-10">
+        {/* HEADER */}
+        <header className={`mb-10 transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
           <div className="text-small uppercase tracking-[1.5px] text-[#ff7818] font-semibold mb-3">
             Part A
           </div>
@@ -172,12 +229,17 @@ const SchoolPrograms = () => {
           </p>
         </header>
 
+        {/* PROGRAM CARDS */}
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-          {programs.map((program) => (
-            <ProgramCard key={program.title} program={program} />
+          {programs.map((program, index) => (
+            <ProgramCard 
+              key={program.title} 
+              program={program} 
+              index={index}
+              isVisible={isVisible}
+            />
           ))}
         </div>
-
       </div>
     </section>
   );
