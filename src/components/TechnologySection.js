@@ -1,0 +1,187 @@
+import React from "react";
+import { useNavigate } from "react-router-dom";
+import {
+  Bot,
+  FlaskConical,
+  Wrench,
+  Brain,
+  Drone,
+  Printer,
+  Monitor,
+  Languages,
+} from "lucide-react";
+
+import channel1 from '../assets/images/channel1.jpg';
+import channel2 from '../assets/images/channel2.jpg';
+import channel3 from '../assets/images/channel3.jpg';
+import channel4 from '../assets/images/channel4.jpg';
+import channel5 from '../assets/images/channel5.jpg';
+import channel6 from '../assets/images/channel6.jpg';
+import channel7 from '../assets/images/channel7.jpg';
+import channel8 from '../assets/images/channel8.jpg';
+
+const technologies = [
+  {
+    icon: Bot,
+    title: "AI & Robotics",
+  },
+  {
+    icon: FlaskConical,
+    title: "STEM Lab",
+  },
+  {
+    icon: Wrench,
+    title: "Maker Space Labs",
+  },
+  {
+    icon: Brain,
+    title: "Atal Tinkering Labs",
+  },
+  {
+    icon: Drone,
+    title: "Drone Technology",
+  },
+  {
+    icon: Printer,
+    title: "3D Printing",
+  },
+  {
+    icon: Monitor,
+    title: "Coding & AI Platform",
+  },
+  {
+    icon: Languages,
+    title: "Japanese Language Program",
+  },
+];
+
+const studioImages = [
+  channel1,
+  channel2,
+  channel3,
+  channel4,
+  channel5,
+  channel6,
+  channel7,
+  channel8,
+];
+
+const TechnologySection = () => {
+  const navigate = useNavigate();
+
+  const handleViewProducts = () => {
+    navigate('/products');
+    setTimeout(() => {
+      const element = document.getElementById('featured-products');
+      if (element) {
+        element.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+    }, 300);
+  };
+
+  return (
+    <section className="w-full overflow-hidden">
+
+      <div className="relative xl-screen-padding bg-white p-common p-top p-bottom">
+        <div className="mx-auto flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+
+          <div className="w-full lg:max-w-[500px]">
+            <p className="mb-3 text-small font-semibold uppercase tracking-[1.5px] text-[#ff7518]">
+              OUR PRODUCTS AND SERVICES
+            </p>
+
+            <h1 className="text-[22px] md:text-[24px] lg:text-[28px] font-bold font-bold leading-none text-[#20263a]">
+              Technology-Driven, Future-Ready
+              <br />
+              Solutions
+            </h1>
+
+            <p className="mt-4 max-w-[470px] text-body leading-[1.7] text-gray-500">
+              We are a technology-oriented company adapting to the latest developments in
+              the fast-paced robotics field. Our R&D team works hard to keep the curriculum
+              and labs updated.
+            </p>
+
+            <p className="mt-2 max-w-[470px] text-body leading-[1.7] text-gray-500">
+              The curriculum for school is tailored to suit the requirements of CBSE, ICSE, IB,
+              NCERT, Cambridge University and the Australian board of education.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              <button 
+                onClick={handleViewProducts}
+                className="rounded-md bg-orange-500 px-4 py-2 text-btn font-semibold text-white shadow-sm transition hover:bg-orange-600"
+              >
+                ⚙ View Our Products
+              </button>
+
+              <button className="rounded-md bg-[#102650] px-4 py-2 text-btn font-semibold text-white shadow-sm transition hover:bg-[#19366c]">
+                ↗ Explore Our Services
+              </button>
+            </div>
+          </div>
+          <div className="grid w-full grid-cols-2 gap-2.5 sm:grid-cols-4 lg:max-w-[500px]">
+            {technologies.map((item, index) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={index}
+                  className="flex min-h-[120px] flex-col items-center justify-center rounded-xl border border-gray-100 bg-white p-2 shadow-[0_3px_15px_rgba(0,0,0,0.04)] transition duration-300 hover:-translate-y-1 hover:border-orange-100 hover:shadow-md"
+                >
+                  <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-orange-50 text-orange-500">
+                    <Icon size={20} strokeWidth={1.8} />
+                  </div>
+
+                  <span className="max-w-[90px] text-center text-small font-medium leading-tight text-gray-700">
+                    {item.title}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      <div className="border-t-[3px] border-orange-500 bg-[#102650] p-common p-top p-bottom">
+        <div className="max-w-[1400px] mx-auto">
+
+          <div className="mb-8 text-center">
+            <p className="mb-3 text-small font-semibold uppercase tracking-[1.5px] text-[#ff7518]">
+              SNEAK PEEK
+            </p>
+
+            <h1 className="text-[22px] md:text-[24px] lg:text-[28px] font-bold font-bold leading-none text-white">
+              Inside STEMx Studios
+            </h1>
+
+            <p className="mt-2 text-body text-gray-300">
+              State-of-the-art STEM learning environments built for tomorrow's
+              innovators.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-2.5 lg:gap-3">
+            {studioImages.map((image, index) => (
+              <div
+                key={index}
+                className="group relative aspect-[1.35/1] overflow-hidden rounded-xl"
+              >
+                <img
+                  src={image}
+                  alt={`STEMx Studio ${index + 1}`}
+                  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                />
+
+                <div className="absolute inset-0 bg-gradient-to-t from-[#102650]/40 to-transparent opacity-0 transition group-hover:opacity-100" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default TechnologySection;

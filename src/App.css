@@ -1,38 +1,258 @@
-.App {
-  text-align: center;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-fallback: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+* {
+  font-family: var(--font-primary);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-primary);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h1 { font-size: 40px; font-weight: 800; }
+h2 { font-size: 32px; font-weight: 700; }
+h3 { font-size: 28px; font-weight: 600; }
+h4 { font-size: 24px; font-weight: 600; }
+h5 { font-size: 20px; font-weight: 500; }
+h6 { font-size: 16px; font-weight: 500; }
+
+body, p, span, a, button, li {
+  font-family: var(--font-primary);
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+p { font-size: 16px; }
+
+
+.text-40 { font-size: 40px; }
+.text-32 { font-size: 32px; }
+.text-28 { font-size: 28px; }
+.text-24 { font-size: 24px; }
+.text-20 { font-size: 20px; }
+.text-16 { font-size: 16px; }
+.text-14 { font-size: 14px; }
+.text-12 { font-size: 12px; }
+.text-10 { font-size: 10px; }
+.text-8 { font-size: 8px; }
+
+.fw-300 { font-weight: 300; }
+.fw-400 { font-weight: 400; }
+.fw-500 { font-weight: 500; }
+.fw-600 { font-weight: 600; }
+.fw-700 { font-weight: 700; }
+.fw-800 { font-weight: 800; }
+.fw-900 { font-weight: 900; }
+
+.custom-padding {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+  padding-left: 0rem;
+  padding-right: 0rem;
+}
+
+.pt-header {
+  padding-top: 72px;
+}
+
+.p-common {
+  padding-left: 5%;
+  padding-right: 5%;
+}
+
+.p-top {
+  padding-top: 3rem;
+}
+
+.p-bottom {
+  padding-bottom: 3rem;
+}
+
+
+@media (max-width: 767px) {
+  .p-common {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+  .p-top {
+    padding-top: 1rem;
+  }
+  .p-bottom {
+    padding-bottom: 0.5rem;
   }
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+@media (min-width: 768px) and (max-width: 1024px) {
+  .p-common {
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+  .p-top {
+    padding-top: 1.5rem;
+  }
+  .p-bottom {
+    padding-bottom: 1.5rem;
+  }
 }
 
-.App-link {
-  color: #61dafb;
+@media (min-width: 1025px) and (max-width: 1280px) {
+  .p-common {
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+  .p-top {
+    padding-top: 2rem;
+  }
+  .p-bottom {
+    padding-bottom: 2rem;
+  }
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+@media (min-width: 1281px) and (max-width: 1440px) {
+  .p-common {
+    padding-left: 8%;
+    padding-right: 8%;
   }
-  to {
-    transform: rotate(360deg);
+  .p-top {
+    padding-top: 3rem;
   }
+  .p-bottom {
+    padding-bottom: 3rem;
+  }
+}
+
+@media (min-width: 1441px) and (max-width: 1920px) {
+  .p-common {
+    padding-left: 10%;
+    padding-right: 10%;
+  }
+  .p-top {
+    padding-top: 4rem;
+  }
+  .p-bottom {
+    padding-bottom: 4rem;
+  }
+  .xl-screen-padding {
+    padding-left: 10%;
+    padding-right: 10%;
+  }
+}
+
+@media (max-width: 768px) {
+  h1 { font-size: 32px; }
+  h2 { font-size: 28px; }
+  h3 { font-size: 24px; }
+  h4 { font-size: 20px; }
+  h5 { font-size: 18px; }
+  h6 { font-size: 16px; }
+  p { font-size: 15px; }
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: 28px; }
+  h2 { font-size: 24px; }
+  h3 { font-size: 20px; }
+  h4 { font-size: 18px; }
+  h5 { font-size: 16px; }
+  h6 { font-size: 14px; }
+  p { font-size: 14px; }
+}
+
+.min-h-screen-header {
+  min-height: calc(100vh - 80px);
+}
+
+
+.text-menu {
+  font-size: 13px;
+}
+
+.text-btn {
+  font-size: 12px;
+}
+
+.text-small {
+  font-size: 10px;
+}
+
+.text-body {
+  font-size: 14px;
+}
+
+
+@media (min-width: 768px) {
+  .text-menu {
+    font-size: 14px;
+  }
+  .text-btn {
+    font-size: 13px;
+  }
+  .text-small {
+    font-size: 11px;
+  }
+  .text-body {
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .text-menu {
+    font-size: 15px;
+  }
+  .text-btn {
+    font-size: 14px;
+  }
+  .text-small {
+    font-size: 12px;
+  }
+  .text-body {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1441px) {
+  .text-menu {
+    font-size: 16px;
+  }
+  .text-btn {
+    font-size: 15px;
+  }
+  .text-small {
+    font-size: 13px;
+  }
+  .text-body {
+    font-size: 17px;
+  }
+}
+
+.img-hero {
+  height: 200px;
+}
+
+@media (min-width: 768px) {
+  .img-hero {
+    height: 250px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .img-hero {
+    height: 300px;
+  }
+}
+
+@media (min-width: 1441px) {
+  .img-hero {
+    height: 400px;
+  }
+}
+
+.font-lato {
+  font-family: 'Lato', sans-serif;
 }

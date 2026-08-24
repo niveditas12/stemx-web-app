@@ -1,0 +1,255 @@
+import React from "react";
+import {
+  Award,
+  Wrench,
+  Globe2,
+  Lightbulb,
+  Square,
+  Cpu,
+  Wind,
+  Zap,
+  Code2,
+  Rocket,
+  Brain,
+  Headphones,
+} from "lucide-react";
+import educationImage from '../assets/images/homeimg.jpg';
+
+const features = [
+  {
+    title: "Japan-backed Excellence",
+    description: "Partnered with MHI TECH, a venture under KTC Holdings Japan.",
+    icon: Award,
+  },
+  {
+    title: "Complete Implementation",
+    description: "Lab setup, curriculum, teacher training and ongoing support.",
+    icon: Wrench,
+  },
+  {
+    title: "Pan-India Presence",
+    description: "240+ schools across 54+ cities trust our programs.",
+    icon: Globe2,
+  },
+  {
+    title: "Future-Ready Skills",
+    description: "NEP 2020 aligned curriculum for problem-solving and innovation.",
+    icon: Lightbulb,
+  },
+];
+
+const programs = [
+  {
+    title: "STEM",
+    description: "Science, Technology, Engineering & Mathematics",
+    icon: Square,
+    color: "blue",
+  },
+  {
+    title: "Robotics",
+    description: "Build, Program & Control Robots",
+    icon: Cpu,
+    color: "orange",
+  },
+  {
+    title: "Drone Tech",
+    description: "Aerial Technology & UAV Systems",
+    icon: Wind,
+    color: "blue",
+  },
+  {
+    title: "Electronics",
+    description: "Circuit Design & Microcontrollers",
+    icon: Zap,
+    color: "orange",
+  },
+  {
+    title: "Coding",
+    description: "Programming & Software Development",
+    icon: Code2,
+    color: "blue",
+  },
+  {
+    title: "Space Tech",
+    description: "Space Science & Technology",
+    icon: Rocket,
+    color: "orange",
+  },
+  {
+    title: "Artificial Intelligence",
+    description: "Machine Learning & Neural Networks",
+    icon: Brain,
+    color: "blue",
+  },
+  {
+    title: "AR & VR",
+    description: "Augmented & Virtual Reality",
+    icon: Headphones,
+    color: "orange",
+  },
+];
+
+const Programs = () => {
+  return (
+    <>
+      <section className="p-common xl-screen-padding p-top p-bottom relative w-full bg-white">
+        <div className="mx-auto">
+
+          <div className="text-center">
+            <p className="text-small uppercase tracking-[1.5px] text-[#ff7818] font-semibold mb-3">
+              What We Teach
+            </p>
+
+            <h2 className="text-[#202238] text-[22px] md:text-[24px] lg:text-[28px] font-bold leading-tight">
+              8 Modern STEM Programs
+            </h2>
+
+            <p className="mx-auto mt-3 max-w-[500px] text-body leading-[1.5] text-[#7a88a4]">
+              From robotics to AI, our programs develop 21st-century skills
+              through hands-on, project-based learning.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[13px] mt-8">
+            {programs.map((program, index) => {
+              const Icon = program.icon;
+              const isOrange = program.color === "orange";
+
+              return (
+                <div
+                  key={index}
+                  className={`
+                    rounded-[16px]
+                    px-[20px]
+                    py-[20px]
+                    flex
+                    flex-col
+                    gap-[18px]
+                    shadow-[0_2px_5px_rgba(0,0,0,0.12)]
+                    transition-all
+                    duration-200
+                    hover:-translate-y-1
+                    hover:shadow-[0_7px_15px_rgba(0,0,0,0.15)]
+                    ${isOrange
+                      ? "bg-[#ff7818] text-white"
+                      : "bg-[#203f73] text-white"
+                    }
+                  `}
+                >
+                  <div>
+                    <Icon
+                      size={32}
+                      strokeWidth={1.5}
+                      className="text-white"
+                    />
+                  </div>
+
+                  <h3 className="text-[18px] md:text-[20px] lg:text-[20px] font-semibold leading-[1.2]">
+                    {program.title}
+                  </h3>
+
+                  <p className="text-[15px] md:text-[16px] lg:text-[15px] leading-[1.4] text-white/90">
+                    {program.description}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="p-common xl-screen-padding p-top p-bottom relative w-full bg-white">
+        <div className="mx-auto">
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-stretch">
+            
+            <div className="w-full h-full">
+              <img
+                src={educationImage}
+                alt="Students learning robotics"
+                className="w-full h-full object-cover rounded-[9px]"
+              />
+            </div>
+            <div className="w-full flex flex-col justify-center">
+              
+              <div className="mb-5">
+                <p className="text-small uppercase tracking-[1.4px] text-[#ff7818] font-semibold text-left">
+                  Why STEMx
+                </p>
+              </div>
+
+              <h2 className="text-[#202238] text-[22px] md:text-[24px] lg:text-[28px] font-bold leading-[1.05]">
+                Education Reimagined
+                <br />
+                <span className="text-[#ff7818]">
+                  for Tomorrow
+                </span>
+              </h2>
+
+              <p className="text-[#71809c] text-body leading-[1.55] mt-4">
+                STEMx brings Japanese educational excellence to Indian
+                classrooms, combining cutting-edge technology with thoughtful
+                pedagogy to develop the next generation of innovators.
+              </p>
+
+              <div className="mt-4 space-y-[6px]">
+                {features.map((feature, index) => {
+                  const Icon = feature.icon;
+
+                  return (
+                    <div
+                      key={index}
+                      className="
+                        w-full
+                        min-h-[50px]
+                        bg-[#f7f9fc]
+                        border border-[#e4e9f1]
+                        rounded-[15px]
+                        px-[12px]
+                        py-[12px]
+                        flex
+                        items-center
+                        gap-[12px]
+                      "
+                    >
+                      <div className="
+                        w-[35px]
+                        h-[35px]
+                        shrink-0
+                        bg-[#ff7818]
+                        flex
+                        items-center
+                        justify-center
+                                                rounded-[10px]
+
+                      ">
+                        <Icon
+                          size={20}
+                          strokeWidth={1.8}
+                          className="text-white"
+                        />
+                      </div>
+
+                      <div>
+                        <h3 className="text-[#202238] text-body font-semibold leading-none">
+                          {feature.title}
+                        </h3>
+
+                        <p className="text-[#8490a6] text-small leading-[1.3] mt-[5px]">
+                          {feature.description}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+};
+
+export default Programs;
