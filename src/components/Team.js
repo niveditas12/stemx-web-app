@@ -100,7 +100,6 @@ const Team = () => {
       className="p-common xl-screen-padding p-top p-bottom relative w-full bg-white overflow-hidden"
     >
       <div className="mx-auto">
-        {/* HEADER */}
         <div className={`text-center transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
           <p className="text-small uppercase tracking-[1.5px] text-[#ff7818] font-semibold">
             Our People
@@ -116,7 +115,6 @@ const Team = () => {
           </p>
         </div>
 
-        {/* TEAM CARDS */}
         <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-4 lg:grid-cols-5 gap-x-[20px] gap-y-[28px] mt-7">
           {team.map((member, index) => (
             <div
@@ -128,7 +126,6 @@ const Team = () => {
               `}
               style={{ transitionDelay: `${index * 0.06}s` }}
             >
-              {/* IMAGE */}
               <div className="w-[160px] h-[160px] md:w-[180px] md:h-[180px] mx-auto mb-[14px] overflow-hidden rounded-[14px] bg-[#d9d9d9] shadow-[0_2px_8px_rgba(0,0,0,0.06)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.1)] transition-shadow duration-300">
                 <img
                   src={member.image}

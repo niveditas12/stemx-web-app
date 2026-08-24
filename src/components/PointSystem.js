@@ -42,7 +42,6 @@ const PointSystem = () => {
     const kitRef = useRef(null);
     const glimpseRef = useRef(null);
 
-    // For Point System Section
     useEffect(() => {
         const observer = new IntersectionObserver(
             (entries) => {
@@ -70,7 +69,6 @@ const PointSystem = () => {
         };
     }, []);
 
-    // For Core Values Section
     useEffect(() => {
         const observer = new IntersectionObserver(
             (entries) => {
@@ -98,7 +96,6 @@ const PointSystem = () => {
         };
     }, []);
 
-    // For Reward Section
     useEffect(() => {
         const observer = new IntersectionObserver(
             (entries) => {
@@ -126,7 +123,6 @@ const PointSystem = () => {
         };
     }, []);
 
-    // For Kit Section
     useEffect(() => {
         const observer = new IntersectionObserver(
             (entries) => {
@@ -154,7 +150,6 @@ const PointSystem = () => {
         };
     }, []);
 
-    // For Glimpse Section
     useEffect(() => {
         const observer = new IntersectionObserver(
             (entries) => {
@@ -314,7 +309,6 @@ const PointSystem = () => {
 
     return (
         <>
-            {/* POINT SYSTEM SECTION */}
             <section ref={sectionRef} className="w-full p-common xl-screen-padding pt-header p-bottom bg-[#f7f9fd] overflow-hidden">
                 <div className="">
                     <div className={`text-center transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
@@ -391,7 +385,6 @@ const PointSystem = () => {
 
             <div className="border-t border-[#e1e6ed]" />
 
-            {/* CORE VALUES SECTION */}
             <section ref={coreRef} className="w-full bg-white overflow-hidden">
                 <div className="mx-auto p-common xl-screen-padding pt-header p-bottom">
                     <div className={`text-center transition-all duration-700 ease-out ${isCoreVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
@@ -437,7 +430,6 @@ const PointSystem = () => {
                 </div>
             </section>
 
-            {/* REWARD SECTION */}
             <section ref={rewardRef} className="w-full bg-white overflow-hidden">
                 <div className="mx-auto p-common xl-screen-padding p-top p-bottom">
                     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_1.05fr]">
@@ -534,7 +526,6 @@ const PointSystem = () => {
 
             <div className="border-t border-[#e1e6ed]" />
 
-            {/* KIT SECTION */}
             <section ref={kitRef} className="w-full bg-[#f7f9fd] overflow-hidden">
                 <div className="mx-auto p-common xl-screen-padding pt-header p-bottom">
                     <div className={`transition-all duration-700 ease-out ${isKitVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
@@ -618,7 +609,6 @@ const PointSystem = () => {
                 </div>
             </section>
 
-            {/* GLIMPSE SECTION */}
             <section ref={glimpseRef} className="w-full bg-[#f7f9fd] overflow-hidden">
                 <div className="mx-auto p-common xl-screen-padding pt-[20px] p-bottom">
                     <div className={`transition-all duration-700 ease-out ${isGlimpseVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>

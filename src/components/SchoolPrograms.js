@@ -129,7 +129,6 @@ const ProgramCard = ({ program, index, isVisible }) => {
       </div>
 
       <div className="flex h-[160px]">
-        {/* LEFT CONTENT - Text - Left se aayega */}
         <div 
           className={`
             flex min-w-0 flex-1 flex-col px-4 py-3.5
@@ -155,7 +154,6 @@ const ProgramCard = ({ program, index, isVisible }) => {
           </div>
         </div>
 
-        {/* RIGHT CONTENT - Image - Right se aayega */}
         <div 
           className={`
             relative h-full w-[120px] shrink-0 overflow-hidden
@@ -214,7 +212,6 @@ const SchoolPrograms = () => {
       className="p-common xl-screen-padding p-top p-bottom pt-header relative w-full bg-[#f5f7fb] overflow-hidden"
     >
       <div>
-        {/* HEADER */}
         <header className={`mb-10 transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
           <div className="text-small uppercase tracking-[1.5px] text-[#ff7818] font-semibold mb-3">
             Part A
@@ -229,7 +226,6 @@ const SchoolPrograms = () => {
           </p>
         </header>
 
-        {/* PROGRAM CARDS */}
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
           {programs.map((program, index) => (
             <ProgramCard 

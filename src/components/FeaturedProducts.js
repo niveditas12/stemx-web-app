@@ -236,7 +236,6 @@ const FeaturedProducts = () => {
   const sectionRef = useRef(null);
   const ctaSectionRef = useRef(null);
 
-  // For Products Section
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -264,7 +263,6 @@ const FeaturedProducts = () => {
     };
   }, []);
 
-  // For CTA Section
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -306,7 +304,6 @@ const FeaturedProducts = () => {
         <div className="">
 
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-            {/* LEFT CONTENT - Left se aayega */}
             <div className={`transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-12'}`}>
               <p className="text-small uppercase tracking-[1.5px] text-[#ff7818] font-semibold mb-3">
                 Our Catalogue
@@ -321,7 +318,6 @@ const FeaturedProducts = () => {
               </p>
             </div>
 
-            {/* RIGHT CONTENT (Filter) - Right se aayega */}
             <div className={`flex items-center gap-3 relative transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-12'}`} style={{ transitionDelay: '0.1s' }}>
               <button
                 onClick={() => setIsFilterOpen(!isFilterOpen)}
@@ -542,8 +538,6 @@ const FeaturedProducts = () => {
 
         </div>
       </section>
-
-      {/* CTA SECTION */}
       <section 
         ref={ctaSectionRef}
         className="p-common p-bottom xl-screen-padding relative w-full bg-[#f7f9fc] overflow-hidden"

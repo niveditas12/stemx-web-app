@@ -20,7 +20,6 @@ const CurriculumDownload = () => {
   const sectionRef = useRef(null);
   const cardSectionRef = useRef(null);
 
-  // For Top Section
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -48,7 +47,6 @@ const CurriculumDownload = () => {
     };
   }, []);
 
-  // For Cards Section
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -156,7 +154,6 @@ const CurriculumDownload = () => {
 
   return (
     <div className="App overflow-hidden">
-      {/* TOP SECTION */}
       <section ref={sectionRef} className="p-common xl-screen-padding pt-header p-bottom bg-[#11254d] px-[18px] py-[14px]">
         <div className="mx-auto pb-10 flex flex-col md:flex-row min-h-[94px] items-center justify-between gap-4 md:gap-8">
           <div 
@@ -182,7 +179,6 @@ const CurriculumDownload = () => {
             </p>
           </div>
           
-          {/* STATS CARDS - Right se aayenge */}
           <div 
             className={`
               flex shrink-0 items-center gap-[10px] md:gap-[13px] flex-wrap justify-center w-full md:w-auto
@@ -212,8 +208,6 @@ const CurriculumDownload = () => {
           </div>
         </div>
       </section>
-
-      {/* CURRICULUM CARDS - Niche se upar aayenge */}
       <section ref={cardSectionRef} className="w-full bg-white p-common xl-screen-padding pt-header p-bottom">
         <div className="mx-auto space-y-[16px] sm:space-y-[20px]">
           {products.map((product, index) => (

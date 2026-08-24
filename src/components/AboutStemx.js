@@ -198,7 +198,6 @@ const AboutStemx = () => {
   const globalRef = useRef(null);
   const partnerRef = useRef(null);
 
-  // For About Section
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -226,7 +225,6 @@ const AboutStemx = () => {
     };
   }, []);
 
-  // For Benefits Section
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -254,7 +252,6 @@ const AboutStemx = () => {
     };
   }, []);
 
-  // For Stats Section
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -282,7 +279,6 @@ const AboutStemx = () => {
     };
   }, []);
 
-  // For Global Section
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -310,7 +306,6 @@ const AboutStemx = () => {
     };
   }, []);
 
-  // For Partner Section
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -340,7 +335,7 @@ const AboutStemx = () => {
 
   return (
     <>
-      {/* ABOUT SECTION */}
+      
       <section ref={sectionRef} className="p-common xl-screen-padding p-top p-bottom pt-header relative w-full bg-[#f7f9fc] overflow-hidden">
         <div className="mx-auto">
           <div className={`mb-8 grid grid-cols-1 gap-6 md:grid-cols-[1fr_300px] md:items-start transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
@@ -390,7 +385,7 @@ const AboutStemx = () => {
         </div>
       </section>
 
-      {/* BENEFITS SECTION */}
+    
       <section ref={benefitRef} className="p-common p-top p-bottom relative w-full bg-[#f7f9fc] overflow-hidden">
         <div className="mx-auto">
           <div className={`mb-8 text-center transition-all duration-700 ease-out ${isBenefitVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
@@ -431,7 +426,6 @@ const AboutStemx = () => {
         </div>
       </section>
 
-      {/* STATS SECTION */}
       <section ref={statsRef} className="p-common p-top p-bottom relative w-full bg-[#10244d] overflow-hidden">
         <div className="mx-auto">
           <div className={`mb-8 text-center transition-all duration-700 ease-out ${isStatsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
@@ -504,7 +498,6 @@ const AboutStemx = () => {
         </div>
       </section>
 
-      {/* GLOBAL SECTION */}
       <section ref={globalRef} className="p-common p-top p-bottom relative w-full bg-[#f7f9fc] overflow-hidden">
         <div className="mx-auto">
           <div className={`mb-8 text-center transition-all duration-700 ease-out ${isGlobalVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
@@ -586,7 +579,6 @@ const AboutStemx = () => {
         </div>
       </section>
 
-      {/* PARTNER SECTION */}
       <section ref={partnerRef} className="p-common p-top p-bottom relative w-full bg-white overflow-hidden">
         <div className="mx-auto">
           <div className={`mb-8 text-center transition-all duration-700 ease-out ${isPartnerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>

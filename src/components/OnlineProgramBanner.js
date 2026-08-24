@@ -42,7 +42,6 @@ const OnlineProgramBanner = () => {
       <div className="mx-auto min-h-screen-header flex flex-col pt-[40px]">
         <div className="w-full grid grid-cols-1 lg:grid-cols-10 gap-8 lg:gap-12 items-center">
           
-          {/* LEFT CONTENT - Left se aayega */}
           <div className="lg:col-span-7 text-white space-y-5 animate-left">
 
             <div className="inline-flex items-center bg-[#f47c20] rounded-full px-[13px] py-[5px]">
@@ -107,7 +106,6 @@ const OnlineProgramBanner = () => {
 
           </div>
 
-          {/* RIGHT CONTENT (Stats Cards) - Right se aayega */}
           <div className="lg:col-span-3 w-full flex items-center animate-right">
             <div className="w-full grid grid-cols-2 gap-2">
 

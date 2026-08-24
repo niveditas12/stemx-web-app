@@ -84,7 +84,6 @@ const Ecosystem = () => {
       className="p-common p-top xl-screen-padding p-bottom pt-header relative w-full bg-[#f7f9fc] overflow-hidden"
     >
       <div>
-        {/* HEADER */}
         <div className={`text-center max-w-[700px] mx-auto transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
           <p className="text-small uppercase tracking-[1.5px] text-[#ff7818] font-semibold mb-3">
             Our Ecosystem
@@ -102,7 +101,6 @@ const Ecosystem = () => {
           </p>
         </div>
 
-        {/* ECOSYSTEM CARDS */}
         <div className="
           grid
           grid-cols-1

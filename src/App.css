@@ -257,11 +257,6 @@ p { font-size: 16px; }
   font-family: 'Lato', sans-serif;
 }
 
-/* ============================================
-   ANIMATIONS - YEH SABSE IMPORTANT HAI
-   ============================================ */
-
-/* Left se aane wala animation */
 @keyframes slideInLeft {
   0% {
     opacity: 0;
@@ -273,7 +268,6 @@ p { font-size: 16px; }
   }
 }
 
-/* Right se aane wala animation */
 @keyframes slideInRight {
   0% {
     opacity: 0;
@@ -285,7 +279,6 @@ p { font-size: 16px; }
   }
 }
 
-/* Thoda premium bounce effect ke saath */
 @keyframes slideInLeftPremium {
   0% {
     opacity: 0;
@@ -320,9 +313,7 @@ p { font-size: 16px; }
   }
 }
 
-/* --- ACTIVE CLASSES --- */
 
-/* Simple version - React mein 'animate-left' use kar rahe ho */
 .animate-left {
   animation: slideInLeft 0.8s ease-out forwards;
 }
@@ -331,7 +322,6 @@ p { font-size: 16px; }
   animation: slideInRight 0.8s ease-out forwards;
 }
 
-/* Premium version - agar chahe toh 'animate-left-premium' use karo */
 .animate-left-premium {
   animation: slideInLeftPremium 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
@@ -340,14 +330,12 @@ p { font-size: 16px; }
   animation: slideInRightPremium 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Thoda delay add karne ke liye */
 .delay-1 { animation-delay: 0.1s; }
 .delay-2 { animation-delay: 0.2s; }
 .delay-3 { animation-delay: 0.3s; }
 .delay-4 { animation-delay: 0.4s; }
 .delay-5 { animation-delay: 0.5s; }
 
-/* Mobile par animation disable karna ho toh */
 @media (max-width: 768px) {
   .animate-left,
   .animate-right,
@@ -358,11 +346,7 @@ p { font-size: 16px; }
     transform: none !important;
   }
 }
-/* ============================================
-   SIMPLE AESTHETIC ANIMATIONS
-   ============================================ */
 
-/* Simple Fade Up */
 @keyframes fadeUp {
   0% {
     opacity: 0;
@@ -379,7 +363,6 @@ p { font-size: 16px; }
   opacity: 0;
 }
 
-/* Simple Fade */
 @keyframes fadeIn {
   0% {
     opacity: 0;
@@ -393,7 +376,6 @@ p { font-size: 16px; }
   animation: fadeIn 0.8s ease-out forwards;
   opacity: 0;
 }
-/* In your global CSS or component CSS */
 .transition-all {
   transition-property: all;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);

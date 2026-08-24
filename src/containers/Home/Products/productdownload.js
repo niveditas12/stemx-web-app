@@ -24,7 +24,6 @@ const ProductDownload = () => {
   const cardSectionRef = useRef(null);
   const ctaSectionRef = useRef(null);
 
-  // For Top Section
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -52,7 +51,6 @@ const ProductDownload = () => {
     };
   }, []);
 
-  // For Cards Section
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -80,7 +78,6 @@ const ProductDownload = () => {
     };
   }, []);
 
-  // For CTA Section
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -215,7 +212,6 @@ const ProductDownload = () => {
 
   return (
     <div className="App overflow-hidden">
-      {/* TOP SECTION */}
       <section ref={sectionRef} className="p-common xl-screen-padding pt-header p-bottom bg-[#11254d]">
         <div className="mx-auto pb-10 flex flex-col md:flex-row min-h-[94px] items-center justify-between gap-6 md:gap-8">
           <div 
@@ -242,7 +238,6 @@ const ProductDownload = () => {
             </p>
           </div>
 
-          {/* STATS CARDS - Right se aayenge */}
           <div 
             className={`
               flex shrink-0 items-center gap-[10px] md:gap-[13px] flex-wrap justify-center w-full md:w-auto
@@ -273,7 +268,6 @@ const ProductDownload = () => {
         </div>
       </section>
 
-      {/* FILTER SECTION */}
       <div className="xl-screen-padding p-common bg-[#f8fafc]">
         <div className="mx-auto flex flex-col sm:flex-row items-center gap-[8px] px-4 sm:px-5 py-[12px] md:py-[14px] flex-wrap">
           <span className="text-[10px] md:text-[12px] font-semibold uppercase tracking-wide text-[#8a96a8]">
@@ -298,7 +292,6 @@ const ProductDownload = () => {
         </div>
       </div>
 
-      {/* PRODUCT CARDS - NICHE SE UPAR AAYENGE */}
       <section ref={cardSectionRef} className="xl-screen-padding bg-white p-common p-bottom">
         <div className="mx-auto py-[32px]">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[16px] sm:gap-[20px]">
@@ -363,7 +356,6 @@ const ProductDownload = () => {
             ))}
           </div>
 
-          {/* BOTTOM CTA - NICHE SE UPAR AAYEGA */}
           <div 
             ref={ctaSectionRef}
             className={`

@@ -73,7 +73,6 @@ const TechnologySection = () => {
   const sectionRef = useRef(null);
   const studioRef = useRef(null);
 
-  // For Technology Section
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -101,7 +100,6 @@ const TechnologySection = () => {
     };
   }, []);
 
-  // For Studio Section
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -145,11 +143,9 @@ const TechnologySection = () => {
   return (
     <section className="w-full overflow-hidden">
 
-      {/* TECHNOLOGY SECTION */}
       <div ref={sectionRef} className="relative xl-screen-padding bg-white p-common p-top p-bottom overflow-hidden">
         <div className="mx-auto flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
 
-          {/* LEFT CONTENT - Left se aayega */}
           <div className={`w-full lg:max-w-[500px] transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-12'}`}>
             <p className="mb-3 text-small font-semibold uppercase tracking-[1.5px] text-[#ff7518]">
               OUR PRODUCTS AND SERVICES
@@ -185,7 +181,6 @@ const TechnologySection = () => {
             </div>
           </div>
 
-          {/* RIGHT CONTENT - Right se aayega */}
           <div className={`grid w-full grid-cols-2 gap-2.5 sm:grid-cols-4 lg:max-w-[500px] transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-12'}`} style={{ transitionDelay: '0.15s' }}>
             {technologies.map((item, index) => {
               const Icon = item.icon;
@@ -213,7 +208,6 @@ const TechnologySection = () => {
         </div>
       </div>
 
-      {/* STUDIO SECTION */}
       <div ref={studioRef} className="border-t-[3px] border-orange-500 bg-[#102650] p-common p-top p-bottom overflow-hidden">
         <div className="max-w-[1400px] mx-auto">
 

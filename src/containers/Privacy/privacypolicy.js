@@ -144,7 +144,6 @@ const PrivacyPolicy = () => {
     }
   };
 
-  // Hero Section Observer
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -172,7 +171,6 @@ const PrivacyPolicy = () => {
     };
   }, []);
 
-  // Sidebar Observer
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -200,7 +198,6 @@ const PrivacyPolicy = () => {
     };
   }, []);
 
-  // Sections Observer
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -231,10 +228,8 @@ const PrivacyPolicy = () => {
   return (
     <div className="App overflow-hidden">
       <section className="relative w-full bg-[#10234b] overflow-hidden min-h-[120vh] md:min-h-[120vh] lg:min-h-[120vh]">
-        {/* Hero/Header Section */}
         <div ref={heroRef} className="p-common pt-header pb-20 mx-auto">
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-            {/* LEFT CONTENT - Left se aayega */}
             <div 
               className={`
                 transition-all duration-700 ease-out
@@ -256,7 +251,6 @@ const PrivacyPolicy = () => {
               </p>
             </div>
 
-            {/* RIGHT CONTENT (Date Card) - Right se aayega */}
             <div 
               className={`
                 flex h-[100px] w-[150px] flex-col items-center justify-center rounded-[14px] bg-white shadow-md shrink-0 px-3 py-3
@@ -289,7 +283,6 @@ const PrivacyPolicy = () => {
           </div>
         </div>
 
-        {/* NAVIGATION - No animation */}
         <nav className="border-slate-200 bg-[#f8fafc]">
           <div className="p-common mx-auto flex flex-wrap items-center gap-2 py-3">
             <span className="mr-2 mt-14 whitespace-nowrap text-small font-medium uppercase tracking-wider text-slate-400">
@@ -318,10 +311,8 @@ const PrivacyPolicy = () => {
           </div>
         </nav>
 
-        {/* MAIN CONTENT */}
         <div className="bg-[#f8fafc]">
           <div className="grid grid-cols-10 gap-6 p-common py-6">
-            {/* SIDEBAR - Left se aayega */}
             <aside 
               ref={sidebarRef}
               className={`
@@ -390,7 +381,6 @@ const PrivacyPolicy = () => {
               </div>
             </aside>
 
-            {/* MAIN CONTENT SECTIONS - Right se aayenge with stagger */}
             <main 
               ref={sectionsRef}
               className="col-span-7 min-w-0 pb-10"

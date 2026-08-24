@@ -28,7 +28,6 @@ const RobotBanner = ({ onRequestDemo }) => {
       <div className="mx-auto min-h-screen-header flex flex-col pt-[40px]">
         <div className="w-full">
 
-          {/* LEFT CONTENT - Left se aayega */}
           <div className="text-white animate-left">
 
             <div className="inline-flex items-center bg-[#f47c20] rounded-full px-[13px] py-[5px] mb-4">
@@ -120,7 +119,6 @@ const RobotBanner = ({ onRequestDemo }) => {
 
             </div>
 
-            {/* STATS - Right se aayenge */}
             <div className="flex flex-wrap items-start gap-[35px] sm:gap-[50px] mt-[30px] animate-right">
 
               <div>

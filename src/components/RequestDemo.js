@@ -145,16 +145,13 @@ const RequestDemo = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-[0.75fr_1.25fr] gap-8 lg:gap-12">
           
-          {/* LEFT CONTENT - Left se aayega */}
           <div className="pt-1">
-            {/* Badge */}
             <div className={`transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-12'}`}>
               <p className="text-small uppercase tracking-[1.4px] text-[#ff7818] font-semibold">
                 Get Started
               </p>
             </div>
 
-            {/* Title */}
             <h2 className={`text-[#202238] text-[22px] md:text-[24px] lg:text-[28px] font-bold leading-[1.15] mt-[5px] transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-12'}`} style={{ transitionDelay: '0.1s' }}>
               Request Your{" "}
               <span className="text-[#203f73]">
@@ -166,14 +163,12 @@ const RequestDemo = () => {
               </span>
             </h2>
 
-            {/* Description */}
             <p className={`text-[#71809c] text-body leading-[1.55] mt-4 transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-12'}`} style={{ transitionDelay: '0.2s' }}>
               See how STEMx transforms your school with a personalised demo.
               Our experts will walk you through the curriculum, hardware,
               and implementation plan.
             </p>
 
-            {/* Benefits */}
             <div className="mt-7 space-y-[20px]">
               {benefits.map((item, index) => {
                 const Icon = item.icon;
@@ -220,7 +215,6 @@ const RequestDemo = () => {
             </div>
           </div>
 
-          {/* RIGHT CONTENT - FORM - Right se aayega */}
           <form 
             onSubmit={handleSubmit} 
             className={`

@@ -64,7 +64,6 @@ const WhyStemx = () => {
     >
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-14">
         
-        {/* LEFT CONTENT - Left se aayega */}
         <div className={`transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-12'}`}>
           <p className="mb-3 text-small font-semibold uppercase tracking-[0.16em] text-[#ff7a18]">
             Why STEMx?
@@ -127,10 +126,8 @@ const WhyStemx = () => {
           </button>
         </div>
 
-        {/* RIGHT CONTENT - Right se aayega */}
         <div className={`grid grid-cols-2 gap-4 transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-12'}`} style={{ transitionDelay: '0.1s' }}>
           
-          {/* What We Deliver Card */}
           <div 
             className={`
               min-h-[170px] rounded-[12px] bg-[#214477] p-4
@@ -156,7 +153,6 @@ const WhyStemx = () => {
             </ul>
           </div>
 
-          {/* Student Benefits Card */}
           <div 
             className={`
               min-h-[170px] rounded-[12px] bg-white p-4
@@ -182,7 +178,6 @@ const WhyStemx = () => {
             </ul>
           </div>
 
-          {/* 240+ Schools Card */}
           <div 
             className={`
               flex h-[80px] flex-col items-center justify-center rounded-[12px] bg-[#ff7418] text-center
@@ -199,7 +194,6 @@ const WhyStemx = () => {
             </div>
           </div>
 
-          {/* 7+ Cities Card */}
           <div 
             className={`
               flex h-[80px] flex-col items-center justify-center rounded-[12px] bg-[#109d92] text-center

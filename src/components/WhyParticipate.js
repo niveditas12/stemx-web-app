@@ -503,7 +503,6 @@ const WhyParticipate = () => {
   const themeRef = useRef(null);
   const categoryRef = useRef(null);
 
-  // For Benefits Section
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -531,7 +530,6 @@ const WhyParticipate = () => {
     };
   }, []);
 
-  // For Competition Section
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -559,7 +557,6 @@ const WhyParticipate = () => {
     };
   }, []);
 
-  // For IRL Section
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -587,7 +584,6 @@ const WhyParticipate = () => {
     };
   }, []);
 
-  // For Theme Section
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -615,7 +611,6 @@ const WhyParticipate = () => {
     };
   }, []);
 
-  // For Category Section
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -645,7 +640,6 @@ const WhyParticipate = () => {
 
   return (
     <>
-      {/* WHY PARTICIPATE SECTION */}
       <section ref={sectionRef} className="p-common p-top p-bottom relative xl-screen-padding w-full bg-[#f7f9fc] overflow-hidden">
         <div>
           <div className={`mb-1 text-center transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
@@ -690,7 +684,6 @@ const WhyParticipate = () => {
         </div>
       </section>
 
-      {/* COMPETITIONS SECTION */}
       <section ref={competitionRef} className="p-common xl-screen-padding p-top p-bottom relative w-full bg-white overflow-hidden">
         <div>
           <div className={`mb-4 transition-all duration-700 ease-out ${isCompetitionVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
@@ -720,7 +713,6 @@ const WhyParticipate = () => {
         </div>
       </section>
 
-      {/* IRL SECTION */}
       <section ref={irlRef} id="irl-section" className="p-common xl-screen-padding p-top p-bottom relative w-full bg-[#203f73] overflow-hidden">
         <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-10">
           <div className={`max-w-xl transition-all duration-700 ease-out ${isIRLVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-12'}`}>
@@ -795,7 +787,6 @@ const WhyParticipate = () => {
         </div>
       </section>
 
-      {/* THEME SECTION */}
       <section ref={themeRef} id="theme-section" className="p-common xl-screen-padding p-top p-bottom relative w-full bg-[#f7f9fc] overflow-hidden">
         <div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -839,7 +830,6 @@ const WhyParticipate = () => {
         </div>
       </section>
 
-      {/* CATEGORY SECTION */}
       <section ref={categoryRef} className="p-common xl-screen-padding p-top p-bottom relative w-full bg-white overflow-hidden">
         <div>
           <div className={`mb-6 text-center transition-all duration-700 ease-out ${isCategoryVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>

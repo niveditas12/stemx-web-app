@@ -138,7 +138,6 @@ const Workshop = () => {
   const sectionRef = useRef(null);
   const supportSectionRef = useRef(null);
 
-  // For Workshop Section
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -166,7 +165,6 @@ const Workshop = () => {
     };
   }, []);
 
-  // For Support Section
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -196,10 +194,8 @@ const Workshop = () => {
 
   return (
     <section className="w-full bg-[#f5f7fb] overflow-hidden">
-      {/* WORKSHOP SECTION */}
       <div ref={sectionRef} className="p-common p-top p-bottom pt-header xl-screen-padding">
         <div>
-          {/* HEADER */}
           <div className={`mb-6 transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             <div className="text-small uppercase tracking-[1.5px] text-[#ff7818] font-semibold mb-3">
               Part B
@@ -214,7 +210,6 @@ const Workshop = () => {
             </p>
           </div>
 
-          {/* WORKSHOP CARDS */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {workshops.map((item, index) => (
               <WorkshopCard key={item.title} item={item} index={index} isVisible={isVisible} />
@@ -223,10 +218,8 @@ const Workshop = () => {
         </div>
       </div>
 
-      {/* SUPPORT SECTION */}
       <div ref={supportSectionRef} className="bg-white p-common xl-screen-padding p-bottom">
         <div>
-          {/* HEADER */}
           <div className={`mb-8 text-center p-common p-top pt-header transition-all duration-700 ease-out ${isSupportVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             <div className="mb-1 text-small font-semibold uppercase tracking-[0.15em] text-[#ff7418]">
               After Setup
@@ -242,7 +235,6 @@ const Workshop = () => {
             </p>
           </div>
 
-          {/* SUPPORT CARDS */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {supportPrograms.map((item, index) => (
               <SupportCard key={item.title} item={item} index={index} isVisible={isSupportVisible} />

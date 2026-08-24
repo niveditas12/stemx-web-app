@@ -82,7 +82,6 @@ const Achievements = () => {
     >
       <div className="mx-auto">
 
-        {/* HEADER */}
         <div className={`text-center transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
           <p className="text-small uppercase tracking-[1.5px] text-[#ff7818] font-semibold">
             Recognition
@@ -93,7 +92,6 @@ const Achievements = () => {
           </h2>
         </div>
 
-        {/* RECOGNITION CARDS */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-[12px] mt-7">
           {recognitions.map((item, index) => (
             <div
@@ -124,10 +122,8 @@ const Achievements = () => {
           ))}
         </div>
 
-        {/* BOTTOM CARDS */}
         <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1.05fr_1fr] gap-[13px] mt-8">
 
-          {/* Schools Card */}
           <div
             className={`
               bg-white
@@ -173,7 +169,6 @@ const Achievements = () => {
             </p>
           </div>
 
-          {/* Government Partners Card */}
           <div
             className={`
               bg-white
@@ -229,7 +224,6 @@ const Achievements = () => {
             </div>
           </div>
 
-          {/* Global Reach Card */}
           <div
             className={`
               bg-[#ff7818]

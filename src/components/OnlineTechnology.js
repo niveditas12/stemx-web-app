@@ -370,7 +370,6 @@ const OnlineTechnology = () => {
   const kitRef = useRef(null);
   const planRef = useRef(null);
 
-  // For Programs Section
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -398,7 +397,6 @@ const OnlineTechnology = () => {
     };
   }, []);
 
-  // For Courses Section
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -426,7 +424,6 @@ const OnlineTechnology = () => {
     };
   }, []);
 
-  // For Kit Section
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -454,7 +451,6 @@ const OnlineTechnology = () => {
     };
   }, []);
 
-  // For Plan Section
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -484,7 +480,6 @@ const OnlineTechnology = () => {
 
   return (
     <main className="min-h-screen bg-white font-sans text-[#242638]">
-      {/* PROGRAMS SECTION */}
       <section ref={sectionRef} className="border-t border-[#d8c28e] bg-white overflow-hidden">
         <div className="p-common p-top pt-header">
           <div className={`transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
@@ -512,7 +507,6 @@ const OnlineTechnology = () => {
         </div>
       </section>
 
-      {/* COURSES SECTION */}
       <section ref={courseRef} className="bg-[#f6f8fc] p-common p-bottom pt-[40px] overflow-hidden">
         <div className="mx-auto">
           <div className={`transition-all duration-700 ease-out ${isCourseVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
@@ -533,7 +527,6 @@ const OnlineTechnology = () => {
         </div>
       </section>
 
-      {/* KIT SECTION */}
       <section ref={kitRef} className="p-common p-top p-bottom relative w-full bg-slate-50 overflow-hidden">
         <div className="mx-auto rounded-xl bg-white px-5 py-8 sm:px-8">
           <div className={`mb-6 text-center transition-all duration-700 ease-out ${isKitVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
@@ -554,7 +547,6 @@ const OnlineTechnology = () => {
         </div>
       </section>
 
-      {/* PLAN SECTION */}
       <section ref={planRef} className="p-common p-top p-bottom relative w-full bg-white overflow-hidden">
         <div className="mx-auto">
           <div className={`mb-8 text-center transition-all duration-700 ease-out ${isPlanVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
@@ -647,7 +639,6 @@ const OnlineTechnology = () => {
               </div>
             </div>
 
-            {/* DETAILS CARD - Right se aayega */}
             <div className={`rounded-2xl bg-[#10224b] px-6 py-5 text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg transition-all duration-700 ease-out ${isPlanVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-12'}`} style={{ transitionDelay: '0.15s' }}>
               <h2 className="mb-3 text-lg font-bold">Program Details</h2>
 

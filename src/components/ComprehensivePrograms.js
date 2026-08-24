@@ -104,7 +104,6 @@ const ComprehensivePrograms = () => {
       className="p-common xl-screen-padding p-top p-bottom pt-header relative w-full bg-white overflow-hidden"
     >
       <div>
-        {/* HEADER */}
         <div className={`text-center transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
           <p className="text-small uppercase tracking-[1.5px] text-[#ff7818] font-semibold mb-3">
             By Grade
@@ -119,11 +118,9 @@ const ComprehensivePrograms = () => {
           </p>
         </div>
 
-        {/* PROGRAM CARDS */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-[24px] mt-[32px]">
           {programs.map((program, index) => {
-            // Left side cards (index 0, 2) - Left se aayenge
-            // Right side cards (index 1, 3) - Right se aayenge
+         
             const isLeftCard = index % 2 === 0;
             
             return (
@@ -142,7 +139,6 @@ const ComprehensivePrograms = () => {
                 `}
                 style={{ transitionDelay: `${index * 0.1}s` }}
               >
-                {/* Color Bar */}
                 <div className={`${program.color} h-[36px] px-[16px] flex items-center`}>
                   <span className="text-white text-body font-semibold px-[14px] py-[6px] rounded-[4px]">
                     {program.grade}
@@ -150,7 +146,6 @@ const ComprehensivePrograms = () => {
                 </div>
 
                 <div className="relative min-h-[184px]">
-                  {/* LEFT CONTENT - Text */}
                   <div className="w-[68%] px-[16px] py-[14px] pr-[8px]">
                     <h3 className="text-[#202238] text-[18px] md:text-[20px] lg:text-[20px] font-bold leading-[1.25]">
                       {program.title}
@@ -174,7 +169,6 @@ const ComprehensivePrograms = () => {
                     </div>
                   </div>
 
-                  {/* RIGHT CONTENT - Image */}
                   <div className="absolute right-0 top-0 w-[32%] h-full overflow-hidden">
                     <img
                       src={program.image}

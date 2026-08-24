@@ -35,7 +35,6 @@ const ProductBanner = ({ onShopNow }) => {
       <div className="mx-auto min-h-screen-header flex flex-col pt-[40px]">  
         <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-[55px] items-center">
           
-          {/* LEFT CONTENT - Left se aayega */}
           <div className="text-white animate-left">
             <div className="inline-flex items-center bg-[#f47c20] rounded-full px-[13px] py-[5px] mb-4">
               <span className="text-small tracking-[1px] font-medium">
@@ -105,7 +104,6 @@ const ProductBanner = ({ onShopNow }) => {
             </div>
           </div>
 
-          {/* RIGHT CONTENT - Right se aayega */}
           <div className="w-full animate-right">
             <img
               src={heroImage}
@@ -126,7 +124,6 @@ const ProductBanner = ({ onShopNow }) => {
 
         </div>
 
-        {/* STATS CARDS - Bina animation ke */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-[10px] mt-[40px] w-full">
 
           {stats.map((stat, index) => {
