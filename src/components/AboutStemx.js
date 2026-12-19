@@ -269,8 +269,7 @@ const AboutStemx = () => {
     );
 
     if (statsRef.current) {
-      observer.observe(statsRef.current);
-    }
+  observer.observe(statsRef.current);    }
 
     return () => {
       if (statsRef.current) {
@@ -385,7 +384,6 @@ const AboutStemx = () => {
         </div>
       </section>
 
-    
       <section ref={benefitRef} className="p-common p-top p-bottom relative w-full bg-[#f7f9fc] overflow-hidden">
         <div className="mx-auto">
           <div className={`mb-8 text-center transition-all duration-700 ease-out ${isBenefitVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>

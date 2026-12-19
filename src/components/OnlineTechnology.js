@@ -535,7 +535,7 @@ const OnlineTechnology = () => {
             </p>
 
             <h2 className="text-[#202238] text-[22px] md:text-[24px] lg:text-[28px] font-bold leading-tight">
-              Robotics & AI with Kit
+              Robotics & AI with Kit 
             </h2>
           </div>
 
@@ -546,6 +546,7 @@ const OnlineTechnology = () => {
           </div>
         </div>
       </section>
+     
 
       <section ref={planRef} className="p-common p-top p-bottom relative w-full bg-white overflow-hidden">
         <div className="mx-auto">

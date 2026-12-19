@@ -50,7 +50,7 @@ const ProductDownload = () => {
       }
     };
   }, []);
-
+ 
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
